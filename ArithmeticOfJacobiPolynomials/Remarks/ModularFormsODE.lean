@@ -22,7 +22,7 @@ differential equation ([KZ, §8, (24)])
 
 * `kanekoZagierModularPoly_ode_eval`: the second order equation
   `6Y(Y - 1728) F̃'' + ((12 + 2λ + 3μ) Y - 3456(λ + 3)) F̃' - n(6n + 6 + 2λ + 3μ) F̃ = 0`
-  satisfied by `F̃ = F̃_{ℓ-1}` in the variable `Y = j`, from the Jacobi equation (5.6)
+  satisfied by `F̃ = F̃_{ℓ-1}` in the variable `Y = j`, from the Jacobi equation (5.3)
   (`jacobiP_ode`) under `x = 1 - Y/864` (for all integers `λ, μ`);
 * `normalizedDerivOfComplex_discriminant` (`D Δ = E₂ Δ`) and `normalizedDerivOfComplex_jInvariant`
   (`D j = -E₄² E₆/Δ`), from Ramanujan's formulas and `1728 Δ = E₄³ - E₆²`;
@@ -48,7 +48,7 @@ local notation "Δ" => ModularForm.discriminant
 /-- **The Kaneko–Zagier equation for `F̃_{ℓ-1}` in the variable `Y = j`.** For
 `F̃(Y) = 1728^n P_n^{(λ/3,μ/2)}(1 - Y/864)`,
 `6Y(Y - 1728) F̃'' + ((12 + 2λ + 3μ) Y - 3456(λ + 3)) F̃' - n(6n + 6 + 2λ + 3μ) F̃ = 0`
-(the Jacobi equation (5.6) after the affine change of variable). -/
+(the Jacobi equation (5.3) after the affine change of variable). -/
 theorem kanekoZagierModularPoly_ode_eval (l μ : ℤ) (n : ℕ) (y : ℂ) :
     6 * y * (y - 1728) *
         (derivative (derivative ((kanekoZagierModularPoly l μ n).map (algebraMap ℚ ℂ)))).eval y +

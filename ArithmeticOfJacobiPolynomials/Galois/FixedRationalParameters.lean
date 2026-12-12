@@ -9,12 +9,12 @@ public import ArithmeticOfJacobiPolynomials.Jacobi.Endpoints
 public import ArithmeticOfJacobiPolynomials.MainResults
 
 /-!
-# Theorem 1.6: the large factor for fixed rational parameters (Section 5.4)
+# Theorem D.1: the large factor for fixed rational parameters (Appendix D.1)
 
 For rational parameters `α = a/u`, `β = b/v` satisfying the denominator condition of
-Theorem 1.6, write `D` and `r` for the reduced denominator and numerator of
+Theorem D.1, write `D` and `r` for the reduced denominator and numerator of
 `α + β` and `B = |r| + |a| + |b| + 4D + 11` (`cycleBound`). Every prime `p ≡ r (mod D)` with
-`Dn + B < p`, `2(p + B) ≤ 3Dn` ((5.20), §5.5) satisfies the hypotheses of
+`Dn + B < p`, `2(p + B) ≤ 3Dn` ((D.3), Appendix D.1) satisfies the hypotheses of
 Proposition 5.2 (`jacobiCycleHypotheses_of_eligible`), so `Gal(P_n^{(α,β)}/ℚ)` contains a single
 `d_p`-cycle, `d_p = 2n + 1 - (p - r)/D`, with `n/2 < d_p ≤ n - 4`.
 
@@ -24,7 +24,7 @@ Main results (stated here with the dominant-factor and denominator conditions un
 * `exists_unique_isDominant_jacobiP`: for large `n`, `P_n^{(α,β)}` has a unique monic irreducible
   factor of degree `> n/2`;
 * `natDegree_isDominant_jacobiP`: its degree `M_n` satisfies `n - M_n = O(n/(log n)^A)` for
-  every `A > 0` (Lemma 5.13);
+  every `A > 0` (Lemma D.2);
 * `galoisGroupIsSymmetric_isDominant_jacobiP`: `Gal(h_n/ℚ) = S_{M_n}`, and for
   `P_n^{(α,β)} = κ h_n g_n` the restriction `Gal(h_n g_n/ℚ) → Gal(h_n/ℚ) × Gal(g_n/ℚ)` is
   bijective.
@@ -346,7 +346,7 @@ theorem exists_restrictProd_isCycle {f h g : ℚ[X]} {κ : ℚ} {n : ℕ} (hdeg 
 
 /-! ### Group theory -/
 
-/-- **`S_M` from long cycles** (proof of Theorem 1.6). A transitive `G ≤ Sym(α)` such that every
+/-- **`S_M` from long cycles** (proof of Theorem D.1). A transitive `G ≤ Sym(α)` such that every
 `2 ≤ s < |α|` fails to divide the length of some cycle of `G` of length `> |α|/2` is primitive
 (Lemma 5.3); if moreover it contains an even-length cycle fixing at least three points, Jones's
 theorem and the sign give `G = Sym(α)`.
@@ -383,7 +383,7 @@ theorem eq_top_of_long_cycles (hJones : JonesCycleTheorem) {α : Type} [Fintype 
     simpa using G.mul_mem hπτ hτG
 
 open Classical in
-/-- **The product decomposition** (proof of Theorem 1.6). If `Gal(h) = S_M` and some `ρ ∈ Gal(hg)`
+/-- **The product decomposition** (proof of Theorem D.1). If `Gal(h) = S_M` and some `ρ ∈ Gal(hg)`
 restricts to an even-length cycle `2 ≤ d < M` on the roots of `h` and trivially to `g`, then
 restriction `Gal(hg) → Gal(h) × Gal(g)` is bijective: its image projects onto both factors, the
 kernel on the second factor is normal in `Gal(h) = S_M` and contains the even cycle, hence is
@@ -433,7 +433,7 @@ theorem restrictProd_bijective {h g : ℚ[X]} (hP0 : h * g ≠ 0) (hS : GaloisGr
 
 /-! ### The Jacobi polynomials -/
 
-/-- The denominator condition of Theorem 1.6, unfolded
+/-- The denominator condition of Theorem D.1, unfolded
 (`ArithmeticOfJacobiPolynomials.JacobiDenominatorCondition`). -/
 @[expose] def DenomCond (α β : ℚ) : Prop :=
   Even (α + β).den ∧ max α.den β.den ≤ (α + β).den ∧
@@ -445,7 +445,7 @@ theorem denomCond_iff (α β : ℚ) : DenomCond α β ↔ Even (α + β).den ∧
   (Iff.rfl)
 
 /-- The constant `B = |r| + |a| + |b| + 4D + 11 > |r| + |a| + |b| + 4D + 10` of the proof of
-Theorem 1.6, for `α = a/u`, `β = b/v`, `α + β = r/D`. -/
+Theorem D.1, for `α = a/u`, `β = b/v`, `α + β = r/D`. -/
 def cycleBound (α β : ℚ) : ℕ :=
   (α + β).num.natAbs + α.num.natAbs + β.num.natAbs + 4 * (α + β).den + 11
 
@@ -466,7 +466,7 @@ theorem gcd_num_den (q : ℚ) : Int.gcd q.num (q.den : ℤ) = 1 := by
   rw [Int.gcd_eq_natAbs, Int.natAbs_natCast]
   exact q.reduced
 
-/-- **The primes (5.20) satisfy the hypotheses of Proposition 5.2.** -/
+/-- **The primes (D.3) satisfy the hypotheses of Proposition 5.2.** -/
 theorem jacobiCycleHypotheses_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
     (hp : p.Prime) (h1 : (α + β).den * n + cycleBound α β < p)
     (h2 : 2 * (p + cycleBound α β) ≤ 3 * ((α + β).den * n))
@@ -532,8 +532,8 @@ theorem jacobiCycleHypotheses_of_eligible {α β : ℚ} (hcond : DenomCond α β
   · rw [jacobiCycleIndex_eq]; linarith [hb.1]
 
 open Classical in
-/-- **Proposition 5.2 for the primes (5.20).** Each such prime gives a single `d_p`-cycle in
-`Gal(P_n^{(α,β)}/ℚ)`, `d_p = 2n + 1 - (p - r)/D` ((5.21), §5.5). -/
+/-- **Proposition 5.2 for the primes (D.3).** Each such prime gives a single `d_p`-cycle in
+`Gal(P_n^{(α,β)}/ℚ)`, `d_p = 2n + 1 - (p - r)/D` ((D.4), Appendix D.1). -/
 theorem exists_isCycle_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
     (hp : p.Prime) (h1 : (α + β).den * n + cycleBound α β < p)
     (h2 : 2 * (p + cycleBound α β) ≤ 3 * ((α + β).den * n))
@@ -583,10 +583,10 @@ theorem denomCond_facts {α β : ℚ} (hcond : DenomCond α β) :
   push_cast
   exact h2.mul_right hD
 
-/-- **Theorem 1.6, the dominant factor** (unfolded form). For all large `n`, `P_n^{(α,β)}` has a
+/-- **Theorem D.1, the dominant factor** (unfolded form). For all large `n`, `P_n^{(α,β)}` has a
 unique dominant factor.
 
-Conditional on [BMOR, Proposition 6.19] (through Lemma 5.13), taken as the hypothesis `h619`. -/
+Conditional on [BMOR, Proposition 6.19] (through Lemma D.2), taken as the hypothesis `h619`. -/
 theorem exists_unique_isDominant_jacobiP (h619 : BMORLargeModulusPrimeCounting) {α β : ℚ}
     (hcond : DenomCond α β) :
     ∃ N : ℕ, ∀ n ≥ N, ∃ h : ℚ[X], IsDominant (jacobiP α β n) h ∧
@@ -603,10 +603,10 @@ theorem exists_unique_isDominant_jacobiP (h619 : BMORLargeModulusPrimeCounting) 
     (by omega)
   exact ⟨h, hh, fun h' hh' => eq_of_isDominant (ne_zero_of_isCycle hσ) hh' hh⟩
 
-/-- **Theorem 1.6, the degree of the dominant factor** (unfolded form). For every `A > 0`,
+/-- **Theorem D.1, the degree of the dominant factor** (unfolded form). For every `A > 0`,
 `n - M_n = O(n/(log n)^A)`.
 
-Conditional on [BMOR, Proposition 6.19] (through Lemma 5.13), taken as the hypothesis `h619`. -/
+Conditional on [BMOR, Proposition 6.19] (through Lemma D.2), taken as the hypothesis `h619`. -/
 theorem natDegree_isDominant_jacobiP (h619 : BMORLargeModulusPrimeCounting) {α β : ℚ}
     (hcond : DenomCond α β) :
     ∀ A : ℝ, 0 < A → ∃ (Cst : ℝ) (N : ℕ), ∀ n ≥ N, ∀ h : ℚ[X],
@@ -627,7 +627,7 @@ theorem natDegree_isDominant_jacobiP (h619 : BMORLargeModulusPrimeCounting) {α 
   linarith
 
 open Classical in
-/-- **Theorem 1.6, `Gal(h_n/ℚ) = S_{M_n}` and the product** (unfolded form). For all large `n`
+/-- **Theorem D.1, `Gal(h_n/ℚ) = S_{M_n}` and the product** (unfolded form). For all large `n`
 and every factorization `P_n^{(α,β)} = κ h g` with `h` dominant, `Gal(h/ℚ) = S_{M_n}` and
 restriction `Gal(hg/ℚ) → Gal(h/ℚ) × Gal(g/ℚ)` is bijective (equivalently, the splitting fields of
 `h` and `g` are linearly disjoint and `Gal(f_n/ℚ) = S_{M_n} × Gal(g_n/ℚ)`).
@@ -653,7 +653,7 @@ theorem galoisGroupIsSymmetric_isDominant_jacobiP (hBMOR : BMORPrimeCountingBoun
   refine ⟨N, fun n hn h g κ hh _ hfac => ?_⟩
   obtain ⟨H1, ⟨pe, hpe, he1, he2, he3, he4⟩, hL, hn'⟩ := hN n hn
   have hdeg := natDegree_jacobiP_le α β n
-  -- every prime of (5.20) gives a long cycle
+  -- every prime of (D.3) gives a long cycle
   have hcyc : ∀ p : ℕ, p.Prime → (α + β).den * n + cycleBound α β < p →
       2 * (p + cycleBound α β) ≤ 3 * ((α + β).den * n) →
       (p : ℤ) ≡ (α + β).num [ZMOD (α + β).den] → ∃ σ : (jacobiP α β n).Gal,

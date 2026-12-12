@@ -5,24 +5,24 @@ public import ArithmeticOfJacobiPolynomials.Galois.FixedRationalParametersDeriva
 public import ArithmeticOfJacobiPolynomials.External
 
 /-!
-# Corollary 5.15: symmetric Jacobi families
+# Corollary D.4: symmetric Jacobi families
 
 Fix `a ∈ ℚ` with `a > -1` whose reduced denominator `v` is odd or divisible by `4`, and
 `δ ∈ {0,1}`. Let `Q_m^{a,δ}` be defined by `P_{2m+δ}^{(a,a)}(X)/X^δ = Q_m^{a,δ}(X²)` (here
 `contract 2 (P_{2m+δ}^{(a,a)} /ₘ X^δ)`). For all large `m`, irreducibility of `Q_m^{a,δ}` implies
 `Gal(Q_m^{a,δ}/ℚ) = S_m` and `Gal(P_{2m+δ}^{(a,a)}/X^δ / ℚ) = C_2 ≀ S_m`
-(`symmetricJacobi`, Corollary 5.15).
+(`symmetricJacobi`, Corollary D.4).
 
 Following the manuscript: the quadratic transformations [DLMF, 18.7.13–18.7.14] and Jacobi
 symmetry identify `P_{2m+δ}^{(a,a)}/X^δ` with a nonzero multiple of `P_m^{(δ-1/2,a)}(1 - 2X²)`
 (`divByMonic_eq_jacobiP_comp`); the parameters `(δ - 1/2, a)` satisfy the denominator condition
-(`denomCond_symmetric`), and Theorem 1.6 with `c = -2` gives the groups
+(`denomCond_symmetric`), and Theorem D.1 with `c = -2` gives the groups
 (`symmetricJacobi_core`).
 
 The prose after the corollary (no irreducibility assumption: `Q_m^{a,δ}` has a unique monic
 irreducible factor of degree `> m/2`, of degree `m - O(m/(log m)^A)` and symmetric group, and its
 substitution `T = X²` is irreducible of twice the degree with full wreath group) is
-`symmetricJacobi_dominant`: the same Theorem 1.6 data with the affine change `T ↦ 1 - 2T`.
+`symmetricJacobi_dominant`: the same Theorem D.1 data with the affine change `T ↦ 1 - 2T`.
 -/
 
 public section
@@ -42,7 +42,7 @@ theorem natCoprime_of_isCoprime {x y : ℤ} (h : IsCoprime x y) : Nat.Coprime x.
     rw [← Int.gcd_eq_natAbs]; exact Int.isCoprime_iff_gcd_eq_one.mp h)
 
 /-- For `a > -1` with reduced denominator odd or divisible by `4`, the parameters
-`(δ - 1/2, a)` satisfy the denominator condition of Theorem 1.6: the reduced denominator of
+`(δ - 1/2, a)` satisfy the denominator condition of Theorem D.1: the reduced denominator of
 `δ - 1/2 + a` is `2v` or `v`, even and at least `max{2, v}`. -/
 theorem denomCond_symmetric {a : ℚ} (ha : -1 < a) (hv : Odd a.den ∨ 4 ∣ a.den) (δ : ℕ) :
     DenomCond ((δ : ℚ) - 1 / 2) a := by
@@ -141,7 +141,7 @@ theorem denomCond_symmetric {a : ℚ} (ha : -1 < a) (hv : Odd a.den ∨ 4 ∣ a.
 /-! ### The core argument -/
 
 open Classical in
-/-- **Corollary 5.15, core.** Let `(α, β)` satisfy the denominator condition. For all large `m`,
+/-- **Corollary D.4, core.** Let `(α, β)` satisfy the denominator condition. For all large `m`,
 whenever `F = s · P_m^{(α,β)}(1 - 2X²)` and `Q = s · P_m^{(α,β)}(1 - 2T)` with `s ≠ 0` and `Q`
 irreducible, `Gal(Q/ℚ) = S_m` and `Gal(F/ℚ) = W_m`.
 
@@ -304,16 +304,16 @@ theorem divByMonic_eq_jacobiP_comp (hT : JacobiQuadraticTransformation) {a : ℚ
         (jacobiP (1 / 2) a m).comp (1 + C (-2) * polyX ^ 2))) * hinv
     conv_lhs => rw [hP, mul_divByMonic_cancel_left _ monic_X]
 
-/-! ### Corollary 5.15 -/
+/-! ### Corollary D.4 -/
 
-/-- **Corollary 5.15**. Fix `a ∈ ℚ` with `a > -1` whose reduced
+/-- **Corollary D.4**. Fix `a ∈ ℚ` with `a > -1` whose reduced
 denominator is odd or divisible by `4`, and `δ ∈ {0,1}`. For all large `m`, if
 `Q_m^{a,δ} = contract 2 (P_{2m+δ}^{(a,a)}/X^δ)` (so `P_{2m+δ}^{(a,a)}(X)/X^δ = Q_m^{a,δ}(X²)`) is
 irreducible, then `Gal(Q_m^{a,δ}/ℚ) = S_m` and `Gal(P_{2m+δ}^{(a,a)}/X^δ / ℚ) = C_2 ≀ S_m`.
 
 Conditional on [DLMF, 18.7.13–18.7.14] (`hT`), [BMOR, Corollary 1.7], [BMOR, Proposition 6.19],
 Brun–Titchmarsh [MV, Theorem 2] and [Jones, Corollary 1.3] (`hBMOR`, `h619`, `hBT`, `hJones`,
-through Theorem 1.6). -/
+through Theorem D.1). -/
 theorem symmetricJacobi (hT : JacobiQuadraticTransformation) (hBMOR : BMORPrimeCountingBound)
     (h619 : BMORLargeModulusPrimeCounting) (hBT : BrunTitchmarshInequality)
     (hJones : JonesCycleTheorem) {a : ℚ} (ha : -1 < a) (hv : Odd a.den ∨ 4 ∣ a.den)
@@ -390,7 +390,7 @@ theorem GaloisGroupIsWreath.C_mul {f : ℚ[X]} {u : ℚ} (hu : u ≠ 0) (hf : Ga
   rwa [e] at key
 
 open Classical in
-/-- **The unconditional dominant-factor sentence following Corollary 5.15.**
+/-- **The unconditional dominant-factor sentence following Corollary D.4.**
 Fix `a ∈ ℚ` with `a > -1` whose reduced denominator is odd or divisible by `4`, `δ ∈ {0,1}`, and
 `A > 0`. For all large `m`, `Q_m^{a,δ} = contract 2 (P_{2m+δ}^{(a,a)}/X^δ)` (with no
 irreducibility assumption) has a unique monic irreducible factor `q` of degree greater than `m/2`,
@@ -398,7 +398,7 @@ with `m - deg q ≤ C m/(log m)^A`; `Gal(q/ℚ)` is symmetric, and `q(X²)` is i
 `2 deg q` with full quadratic wreath-product group.
 
 Conditional on the same hypotheses as `symmetricJacobi`: the dominant factor is the monic
-normalization of `h(1 - 2T)` for the dominant factor `h` of `P_m^{(δ-1/2,a)}` of Theorem 1.6
+normalization of `h(1 - 2T)` for the dominant factor `h` of `P_m^{(δ-1/2,a)}` of Theorem D.1
 with `c = -2`. -/
 theorem symmetricJacobi_dominant (hT : JacobiQuadraticTransformation)
     (hBMOR : BMORPrimeCountingBound) (h619 : BMORLargeModulusPrimeCounting)

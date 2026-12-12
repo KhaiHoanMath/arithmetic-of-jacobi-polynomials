@@ -4,15 +4,15 @@ module
 public import ArithmeticOfJacobiPolynomials.Jacobi.IntegralNormalization
 
 /-!
-# Simple roots of `P_n^{(α,β)}` for rational parameters (proof of Theorem 1.6)
+# Simple roots of `P_n^{(α,β)}` for rational parameters (proof of Theorem D.1)
 
-In the proof of Theorem 1.6 the manuscript says: *"In particular, `α + β = r/D` is not an integer,
+In the proof of Theorem D.1 the manuscript says: *"In particular, `α + β = r/D` is not an integer,
 so the degree of `P_n^{(α,β)}` is `n`. Its endpoint values are nonzero because neither parameter
-is a negative integer. Equation (5.6), over a field of characteristic zero, then also shows that
+is a negative integer. Equation (5.3), over a field of characteristic zero, then also shows that
 all its roots are simple."*
 
 This module states and proves that sentence for the source's real parameter domain: `α, β ∈ ℚ`
-with `α, β ∉ {-1, -2, …}` (the hypothesis of Theorem 1.6), with no restriction to `α, β > -1` and
+with `α, β ∉ {-1, -2, …}` (the hypothesis of Theorem D.1), with no restriction to `α, β > -1` and
 no use of the real zeros of Jacobi polynomials (`JacobiSimpleRealZeros` is not used).
 
 * `jacobiP_eval_one_ne_zero`, `jacobiP_eval_neg_one_ne_zero`: the endpoint values are nonzero when
@@ -22,7 +22,7 @@ no use of the real zeros of Jacobi polynomials (`JacobiSimpleRealZeros` is not u
 * `separable_jacobiP`: `P_n^{(α,β)}` is separable over `ℚ`;
 * `natDegree_jacobiP_of_one_lt_den`: if `α + β` is not an integer then `deg P_n^{(α,β)} = n`;
 * `jacobiP_source_sentence`: the three assertions together under the hypotheses of the proof of
-  Theorem 1.6 (`1 < (α + β).den`, which follows from `D ≥ 2` with `α + β = r/D` in lowest terms).
+  Theorem D.1 (`1 < (α + β).den`, which follows from `D ≥ 2` with `α + β = r/D` in lowest terms).
 
 The argument is the manuscript's: a multiple root `z` of a solution of
 `(1 - X²) y'' + [β - α - (α + β + 2) X] y' + n (n + α + β + 1) y = 0` must be a zero of `1 - X²`
@@ -70,7 +70,7 @@ private theorem eval_map_algebraMap_aux (E : Type*) [Field E] [Algebra ℚ E] (p
     (p.map (algebraMap ℚ E)).eval (algebraMap ℚ E x) = algebraMap ℚ E (p.eval x) := by
   rw [eval_map, eval₂_at_apply]
 
-/-- The differential equation `(5.6)` over `E`, in the form `A K'' + B K' = c K`. -/
+/-- The differential equation `(5.3)` over `E`, in the form `A K'' + B K' = c K`. -/
 private theorem jacobiP_map_ode (α β : ℚ) (n : ℕ) (E : Type*) [Field E] [Algebra ℚ E] :
     (1 - X ^ 2 : E[X]) * derivative (derivative ((jacobiP α β n).map (algebraMap ℚ E))) +
       (C (algebraMap ℚ E (β - α)) - C (algebraMap ℚ E (α + β + 2)) * X) *
@@ -147,7 +147,7 @@ theorem natDegree_jacobiP_of_one_lt_den {α β : ℚ} (hden : 1 < (α + β).den)
   have := ring_choose_add_ne_zero_aux hk n
   rwa [show (n : ℚ) + ((n : ℚ) + α + β) = 2 * (n : ℚ) + α + β by ring] at this
 
-/-- **The sentence of the proof of Theorem 1.6.** For rational `α, β`, neither a negative integer,
+/-- **The sentence of the proof of Theorem D.1.** For rational `α, β`, neither a negative integer,
 with `α + β` not an integer (this holds when `α + β = r/D` in lowest terms with `D ≥ 2`): the degree
 of `P_n^{(α,β)}` is `n`, its endpoint values at `1` and `-1` are nonzero, and all of its roots are
 simple over every field of characteristic zero containing `ℚ`; in particular it is separable. -/

@@ -53,7 +53,7 @@ private lemma choose_mul_choose_aux (z : K) {n j k : ℕ} (hjk : j ≤ k) (hkn :
   rw [e1, e2] at h
   rw [mul_comm, h]
 
-/-- The endpoint expansion (5.4) of the manuscript. -/
+/-- The endpoint expansion (5.1) of the manuscript. -/
 theorem jacobiP_comp_two_mul_X_add_one (α β : K) (n : ℕ) :
     (JacobiGeneric.jacobiP α β n).comp (2 * X + 1) = ∑ j ∈ range (n + 1),
       C (Ring.choose ((n : K) + α) (n - j) * Ring.choose ((n : K) + α + β + j) j) * X ^ j := by
@@ -235,7 +235,7 @@ theorem jacobiP_shift_ode (α β : K) (n : ℕ) :
   rw [← hz] at hr
   linear_combination hr
 
-/-- **The Jacobi differential equation (5.6)**:
+/-- **The Jacobi differential equation (5.3)**:
 `(1 - X^2) y'' + [β - α - (α + β + 2) X] y' + n (n + α + β + 1) y = 0` for
 `y = P_n^{(α,β)}`. -/
 theorem jacobiP_ode (α β : K) (n : ℕ) :

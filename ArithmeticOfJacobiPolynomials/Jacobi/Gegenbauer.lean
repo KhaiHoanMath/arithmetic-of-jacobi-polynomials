@@ -10,7 +10,7 @@ import Mathlib.Tactic.FieldSimp
 
 We prove the coefficient formula (3.10) of the manuscript for `f = P_{n+r}^{(r)}`,
 `f(x) = 2^{-n-r} ∑_{k ≤ n/2} (-1)^k (2n+2r-2k)! / (k! (n+r-k)! (n-2k)!) x^{n-2k}`,
-and the identity (1.3), `dʳ/dxʳ P_{n+r} = (2r-1)!! C_n^{r+1/2}`.
+and the identity (1.2), `dʳ/dxʳ P_{n+r} = (2r-1)!! C_n^{r+1/2}`.
 -/
 
 public section
@@ -101,7 +101,7 @@ theorem iterate_derivative_legendreP (n r : ℕ) :
       Nat.descFactorial_eq_zero_iff_lt.mpr (by omega)]
     simp
 
-/-- **Eq. (1.3).** `dʳ/dxʳ P_{n+r}(x) = (2r-1)!! C_n^{r+1/2}(x)`, where `(2·0-1)!! = 1`. -/
+/-- **Eq. (1.2).** `dʳ/dxʳ P_{n+r}(x) = (2r-1)!! C_n^{r+1/2}(x)`, where `(2·0-1)!! = 1`. -/
 theorem iterate_derivative_legendreP_eq_gegenbauerC (n r : ℕ) :
     derivative^[r] (legendreP (n + r)) =
       C ((2 * r - 1).doubleFactorial : ℚ) * gegenbauerC ((r : ℚ) + 1 / 2) n := by

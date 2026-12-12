@@ -9,12 +9,12 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
 
 /-!
-# The Chebyshev specialization `α = β = -1/2` (remark after Theorem 1.6)
+# The Chebyshev specialization `α = β = -1/2` (Chebyshev discussion in §1.2)
 
-The manuscript remarks after Theorem 1.6: "Some restriction on the parameters is necessary: the
-specialization `α = β = -1/2` gives Chebyshev polynomials [DLMF, (18.7.3)], whose zeros lie in
-cyclotomic fields and whose Galois groups are abelian", and after Corollary 5.14 that the
-denominator hypotheses "exclude the Chebyshev specializations".
+The manuscript explains in §1.2 that the Chebyshev specialization `α = β = -1/2` has its
+zeros in cyclotomic fields [DLMF, (18.7.3)]. The discussion after Corollary D.3 observes
+that the denominator hypotheses exclude these specializations. This file also proves
+that their Galois groups are abelian.
 
 * `jacobiP_neg_half_neg_half_eq`: `P_n^{(-1/2,-1/2)} = binom(n - 1/2, n) T_n`, where `T_n` is
   Mathlib's Chebyshev polynomial of the first kind (proved from the Jacobi and Chebyshev
@@ -27,7 +27,7 @@ denominator hypotheses "exclude the Chebyshev specializations".
   Mathlib's `CyclotomicField` is in
   `ArithmeticOfJacobiPolynomials.Remarks.ChebyshevCyclotomicField`;
 * `not_even_den_neg_half_add_neg_half`: the reduced denominator of `α + β = -1` is `1`, which is
-  odd, so the first clause of the denominator condition of Theorem 1.6
+  odd, so the first clause of the denominator condition of Theorem D.1
   (`JacobiDenominatorCondition`) fails;
 * `not_jacobiDenominatorCondition_of_half`: the same for all four parameter pairs
   `α, β ∈ {±1/2}` (the Chebyshev families of the first to fourth kind).
@@ -73,7 +73,7 @@ theorem chebyshevT_comp_shift_ode (n : ℕ) :
   linear_combination (-1 : ℚ[X]) * hTc + ((derivative T0).comp (2 * X + 1)) * hc2 +
     (2 * X * (derivative T0).comp (2 * X + 1)) * hc1 - (T0.comp (2 * X + 1)) * hcn
 
-/-- **Remark after Theorem 1.6** ([DLMF, (18.7.3)], proved here):
+/-- **Chebyshev discussion in §1.2** ([DLMF, (18.7.3)], proved here):
 `P_n^{(-1/2,-1/2)} = binom(n - 1/2, n) T_n`, with `T_n` the Chebyshev polynomial of the first
 kind. -/
 theorem jacobiP_neg_half_neg_half_eq (n : ℕ) :
@@ -147,7 +147,7 @@ theorem isRoot_chebyshevT_of_isPrimitiveRoot {K : Type*} [Field K] [CharZero K] 
     rw [mul_neg, ← sq, hw2, neg_neg]
   rw [hinv, add_neg_cancel, zero_div]
 
-/-- **Remark after Theorem 1.6.** If a field `L ⊇ ℚ` contains a primitive `4n`-th root of
+/-- **Chebyshev discussion in §1.2.** If a field `L ⊇ ℚ` contains a primitive `4n`-th root of
 unity `ζ` (`n ≥ 1`), then `T_n` splits over `L`, and its `n` distinct zeros are
 `(ζ^{2k+1} + ζ^{-(2k+1)})/2`, `0 ≤ k < n`. -/
 theorem splits_chebyshevT_of_isPrimitiveRoot {L : Type*} [Field L] [Algebra ℚ L] (n : ℕ)
@@ -209,7 +209,7 @@ theorem splits_chebyshevT_of_isPrimitiveRoot {L : Type*} [Field L] [Algebra ℚ 
     obtain ⟨k, hk, rfl⟩ := mem_image.mp hy'
     exact ⟨k, mem_range.mp hk, rfl⟩
 
-/-- **Remark after Theorem 1.6.** For `n ≥ 1`, `P_n^{(-1/2,-1/2)}` splits over every
+/-- **Chebyshev discussion in §1.2.** For `n ≥ 1`, `P_n^{(-1/2,-1/2)}` splits over every
 cyclotomic field `ℚ(ζ_{4n})`: its zeros lie in a cyclotomic field. -/
 theorem splits_jacobiP_neg_half_neg_half (n : ℕ) (hn : 1 ≤ n) (L : Type*) [Field L]
     [Algebra ℚ L] [IsCyclotomicExtension {4 * n} ℚ L] :
@@ -219,7 +219,7 @@ theorem splits_jacobiP_neg_half_neg_half (n : ℕ) (hn : 1 ≤ n) (L : Type*) [F
   exact (splits_chebyshevT_of_isPrimitiveRoot n hn
     (IsCyclotomicExtension.zeta_spec (4 * n) ℚ L)).1.C_mul _
 
-/-- **Remark after Theorem 1.6.** For `n ≥ 1`, the Galois group of `P_n^{(-1/2,-1/2)}` over `ℚ`
+/-- **Chebyshev discussion in §1.2.** For `n ≥ 1`, the Galois group of `P_n^{(-1/2,-1/2)}` over `ℚ`
 is abelian, as a quotient of the abelian group `Gal(L/ℚ)` of any cyclotomic field
 `L = ℚ(ζ_{4n})` (see `jacobiP_neg_half_neg_half_gal_mul_comm` for the unconditional form). -/
 theorem jacobiP_neg_half_neg_half_gal_mul_comm_of_isCyclotomicExtension (n : ℕ) (hn : 1 ≤ n)
@@ -242,13 +242,13 @@ theorem den_neg_half_add_neg_half : ((-1 / 2 : ℚ) + (-1 / 2)).den = 1 := by
   rw [show (-1 / 2 : ℚ) + (-1 / 2) = -1 by norm_num]
   simp
 
-/-- **Remark after Corollary 5.14.** The denominator hypotheses of Theorem 1.6 exclude the
+/-- **Remark after Corollary D.3.** The denominator hypotheses of Theorem D.1 exclude the
 Chebyshev specialization: for `α = β = -1/2` the reduced denominator of `α + β` is odd. -/
 theorem not_even_den_neg_half_add_neg_half : ¬ Even ((-1 / 2 : ℚ) + (-1 / 2)).den := by
   rw [den_neg_half_add_neg_half]
   exact Nat.not_even_one
 
-/-- The denominator condition of Theorem 1.6 fails for the Chebyshev parameters
+/-- The denominator condition of Theorem D.1 fails for the Chebyshev parameters
 `α = β = -1/2`. -/
 theorem not_jacobiDenominatorCondition_neg_half :
     ¬ JacobiDenominatorCondition (-1 / 2) (-1 / 2) := fun h =>

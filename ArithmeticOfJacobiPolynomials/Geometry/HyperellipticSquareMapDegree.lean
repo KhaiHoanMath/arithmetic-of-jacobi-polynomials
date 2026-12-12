@@ -60,7 +60,7 @@ For `f = F_{m,r,δ} = Q_{m,r,δ}(x^2)`
 `isFinite_derivativeSquareMorphism` (finiteness, `m ≥ 1`),
 `finrank_functionField_reducedGegenbauerSquare` (degree two when `Q_{m,r,δ}` and `F_{m,r,δ}` are
 separable), and `exists_finrank_functionField_reducedGegenbauerSquare` (degree two for all large
-`m`, from the irreducibility of `F_{m,r,δ}` and `Q_{m,r,δ}` in Corollary 1.7,
+`m`, from the irreducibility of `F_{m,r,δ}` and `Q_{m,r,δ}` in Corollary 1.6,
 `ArithmeticOfJacobiPolynomials.fixedDerivativesGaloisStatement`, conditional on the literature
 results used
 there).
@@ -559,7 +559,7 @@ theorem finrank_functionField_reducedGegenbauerSquare {m r δ : ℕ} (hm : 0 < m
 /-- **Degree two for the derivative families, for all large `m`**: for fixed `r` there is `N`
 such that for `m ≥ N` and `δ ∈ {0, 1}`, `Q_{m,r,δ}` and `F_{m,r,δ}` are separable and the map
 `(x, y) ↦ (x^2, y)` of projective models induces an extension of function fields of degree `2`.
-The separability comes from the irreducibility in Corollary 1.7
+The separability comes from the irreducibility in Corollary 1.6
 (`fixedDerivativesGaloisStatement`), conditional on the literature results it uses. -/
 theorem exists_finrank_functionField_reducedGegenbauerSquare (hQ :
     GegenbauerQuadraticTransformation) (hH : HansonLcmBound)

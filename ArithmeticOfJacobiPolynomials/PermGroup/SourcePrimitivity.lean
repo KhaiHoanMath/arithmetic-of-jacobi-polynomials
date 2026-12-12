@@ -11,7 +11,7 @@ public import Mathlib.Data.Nat.Prime.Factorial
 public import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 /-!
-# Primitivity from an element of prime order (proof of Lemma 5.16)
+# Primitivity from an element of prime order (proof of Lemma 5.13)
 
 The manuscript's sentence: "Irreducibility gives transitivity. In a nontrivial system of blocks,
 both the block size and the number of blocks are at most `n/2 < p`. An element of order `p` would
@@ -47,7 +47,7 @@ theorem perm_eq_one_of_pow_prime_of_card_lt {X : Type*} [Fintype X]
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- **Primitivity from a cycle of prime length** (proof of Lemma 5.16, counting argument): a
+/-- **Primitivity from a cycle of prime length** (proof of Lemma 5.13, counting argument): a
 transitive permutation group of degree `n < 2p` containing a cycle of prime length `p` is
 primitive. -/
 theorem isPreprimitive_of_prime_cycle {G : Subgroup (Perm α)} [IsPretransitive G α] {p : ℕ}

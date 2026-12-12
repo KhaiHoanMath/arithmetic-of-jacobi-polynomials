@@ -11,7 +11,7 @@ The addendum to Theorem 1.3 (§1.2) states that for a number field `E` the
 splitting field of `P_n^{(a,b)}` is linearly disjoint from `E`, with `P_n^{(a,b)}` irreducible
 over `E` with group `S_n`, for all `n` beyond a threshold *effective in `a, b, E`*. The proof
 uses the bound `R` for the primes ramified in a Galois closure `E'` of `E`: the prime `p` of
-Lemma 5.16 with `v_p(disc) = p` satisfies `3n/4 < p`, so `p > R` once `n > 2R`, and the inertia
+Lemma 5.13 with `v_p(disc) = p` satisfies `3n/4 < p`, so `p > R` once `n > 2R`, and the inertia
 groups at `p`, which contain an odd permutation, normally generate `S_n`.
 
 * `isField_tensorProduct_of_isUnramifiedIn`: for a Galois number field `E'` with an embedding

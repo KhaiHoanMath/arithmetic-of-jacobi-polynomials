@@ -10,11 +10,11 @@ public import Mathlib.Algebra.Polynomial.Expand
 # The derivative orders `r = 0` and `r = 1` in every degree
 
 The manuscript remarks after Theorem 1.4 that "for derivative orders `r = 0` and `r = 1`, the
-conclusion holds without any restriction on `m`", after Corollary 1.7 that "for `r = 0` and
+conclusion holds without any restriction on `m`", after Corollary 1.6 that "for `r = 0` and
 `E = ℚ`, Theorem 1.2 gives every degree. For `r = 1`, irreducibility holds in every degree",
 and in §6.6 that "the cases `r = 0, 1` have no exceptions". These are consequences of
 Theorem 1.5 (with [Deng, Theorem 1.1] for `r = 0`) and of Theorem 1.2, through
-`F_{m,0,δ} = L_{2m+δ}` and `F_{m,1,δ} = P'_{2m+δ+1}/x^δ` (eq. (1.3) with `(2r-1)!! = 1`).
+`F_{m,0,δ} = L_{2m+δ}` and `F_{m,1,δ} = P'_{2m+δ+1}/x^δ` (eq. (1.2) with `(2r-1)!! = 1`).
 
 * `reducedGegenbauer_zero_eq`, `reducedGegenbauer_one_eq`: the two identifications;
 * `irreducible_reducedGegenbauer_of_le_one`: `F_{m,r,δ}` is irreducible for `r ≤ 1`, `m ≥ 1`;
@@ -101,7 +101,7 @@ theorem irreducible_reducedGegenbauerSquare_of_irreducible {m r δ : ℕ} (hδ :
     contract_expand 2 two_ne_zero]
   exact of_irreducible_expand two_ne_zero h
 
-/-- **Remark after Corollary 1.7.** For `r ≤ 1`, `Q_{m,r,δ}` is irreducible over `ℚ` for every
+/-- **Remark after Corollary 1.6.** For `r ≤ 1`, `Q_{m,r,δ}` is irreducible over `ℚ` for every
 `m ≥ 1` and `δ ∈ {0,1}`. -/
 theorem irreducible_reducedGegenbauerSquare_of_le_one (hI : FirstDerivativeIntegerInequalities)
     (hF : FirstDerivativeFactorDegreeChecks) (hDeng : DengLegendreIrreducibility)
@@ -111,7 +111,7 @@ theorem irreducible_reducedGegenbauerSquare_of_le_one (hI : FirstDerivativeInteg
   irreducible_reducedGegenbauerSquare_of_irreducible hδ
     (irreducible_reducedGegenbauer_of_le_one hI hF hDeng hH hZ hr hδ hm)
 
-/-- **Remark after Corollary 1.7.** For `r = 0` and `E = ℚ`, Theorem 1.2 gives the Galois group
+/-- **Remark after Corollary 1.6.** For `r = 0` and `E = ℚ`, Theorem 1.2 gives the Galois group
 `Gal(F_{m,0,δ}/ℚ) = W_m` in every degree `m ≥ 1`. -/
 theorem galoisGroupIsWreath_reducedGegenbauer_zero (hDeng : DengLegendreIrreducibility)
     (hBMOR : BMORPrimeCountingBound) (hBT : BrunTitchmarshInequality)

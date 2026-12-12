@@ -10,7 +10,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Symmetric Jacobi polynomials and Gegenbauer polynomials
 
-The manuscript (after Corollary 5.15) says that the symmetric Jacobi polynomials `P_n^{(a,a)}`
+The manuscript (after Corollary D.4) says that the symmetric Jacobi polynomials `P_n^{(a,a)}`
 are "related to Gegenbauer polynomials with parameter `a + 1/2` by the usual scalar
 normalization", for every rational `a > -1`. The relation follows
 from the explicit formula for `gegenbauerC` and the Jacobi differential equation:
@@ -85,7 +85,7 @@ def SymRecurrence (a : ℚ) (n : ℕ) (y : ℚ[X]) : Prop :=
   ∀ j : ℕ, ((j : ℚ) + 2) * (j + 1) * y.coeff (j + 2) =
     ((j : ℚ) * (j + 2 * a + 1) - n * (n + 2 * a + 1)) * y.coeff j
 
-/-- `P_n^{(a,a)}` satisfies the symmetric recurrence (from the Jacobi equation (5.6)). -/
+/-- `P_n^{(a,a)}` satisfies the symmetric recurrence (from the Jacobi equation (5.3)). -/
 theorem symRecurrence_jacobiP (a : ℚ) (n : ℕ) : SymRecurrence a n (jacobiP a a n) := by
   intro j
   set y := jacobiP a a n with hy

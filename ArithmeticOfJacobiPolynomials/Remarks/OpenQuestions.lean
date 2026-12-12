@@ -14,7 +14,7 @@ public section
 
 namespace ArithmeticOfJacobiPolynomials
 
-/-- **Question 6.7:** eventual irreducibility under the denominator conditions of Theorem 1.6. -/
+/-- **Question 6.7:** eventual irreducibility under the denominator conditions of Theorem D.1. -/
 def EventualRationalJacobiIrreducibilityQuestion : Prop :=
   ∀ α β : ℚ, -1 < α → -1 < β → FixedRationalParameters.DenomCond α β →
     ∃ N : ℕ, ∀ n ≥ N, Irreducible (jacobiP α β n)

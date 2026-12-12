@@ -16,14 +16,14 @@ public import Mathlib.Data.Nat.Prime.Int
 /-!
 # The integral normalization `K_n^{α,β}` of Jacobi polynomials
 
-For integers `a, u, D, r` the polynomial (eq. (5.8) of the manuscript, §5.1)
+For integers `a, u, D, r` the polynomial (eq. (5.5) of the manuscript, §5.1)
 `K_n(X) = ∑_{j=0}^n binom(n, j) ∏_{k=j+1}^n (u k + a) ∏_{k=1}^j (D n + r + D k) X^j ∈ ℤ[X]`
-equals `u^n n! P_n^{(α,β)}(1 + (2D/u) X)` when `α = a/u` and `r = D(α + β)` (5.7).
-For `D = 6` this is (5.17) (§5.4).
+equals `u^n n! P_n^{(α,β)}(1 + (2D/u) X)` when `α = a/u` and `r = D(α + β)` (5.4).
+For `D = 6` this is (5.16) (§5.4).
 
 We also prove the differential equation of `K_n` over `ℤ`,
 `X (D X + u) K'' + [(a + u) + (r + 2D) X] K' = n (D n + r + D) K`,
-which is the Jacobi equation (5.6) transported by the affine change of variables.
+which is the Jacobi equation (5.3) transported by the affine change of variables.
 -/
 
 public section
@@ -33,7 +33,7 @@ namespace ArithmeticOfJacobiPolynomials
 open Polynomial Finset
 
 /-- The `j`-th coefficient `binom(n, j) ∏_{k=j+1}^n (u k + a) ∏_{k=1}^j (D n + r + D k)` of
-`K_n` in (5.8). -/
+`K_n` in (5.5). -/
 def integralJacobiCoeff (a u D r : ℤ) (n j : ℕ) : ℤ :=
   (n.choose j : ℤ) * (∏ k ∈ Ioc j n, (u * k + a)) * ∏ k ∈ Icc 1 j, (D * n + r + D * k)
 
@@ -41,7 +41,7 @@ theorem integralJacobiCoeff_eq (a u D r : ℤ) (n j : ℕ) : integralJacobiCoeff
     (n.choose j : ℤ) * (∏ k ∈ Ioc j n, (u * k + a)) * ∏ k ∈ Icc 1 j, (D * n + r + D * k) :=
   (rfl)
 
-/-- The integral normalization `K_n^{α,β}` of (5.8), for `α = a/u` and `r = D(α + β)`:
+/-- The integral normalization `K_n^{α,β}` of (5.5), for `α = a/u` and `r = D(α + β)`:
 `K_n(X) = ∑_{j=0}^n binom(n, j) ∏_{k=j+1}^n (u k + a) ∏_{k=1}^j (D n + r + D k) X^j`. -/
 noncomputable def integralJacobi (a u D r : ℤ) (n : ℕ) : ℤ[X] :=
   ∑ j ∈ range (n + 1), C ((n.choose j : ℤ) * (∏ k ∈ Ioc j n, (u * k + a)) *
@@ -82,7 +82,7 @@ theorem ring_choose_mul_factorial_eq_prod_Icc (w : ℚ) (j : ℕ) :
     rw [show w + (j + 1) = w + j + 1 by ring]
     linear_combination (j.factorial : ℚ) * h
 
-/-- The scalar identity behind (5.8). -/
+/-- The scalar identity behind (5.5). -/
 theorem integralJacobiCoeff_cast (a u D r : ℤ) (β : ℚ) {n j : ℕ} (hjn : j ≤ n) (hu : u ≠ 0)
     (hr : (r : ℚ) = D * ((a : ℚ) / u + β)) :
     (integralJacobiCoeff a u D r n j : ℚ) = (u : ℚ) ^ n * n.factorial *
@@ -112,7 +112,7 @@ theorem integralJacobiCoeff_cast (a u D r : ℤ) (β : ℚ) {n j : ℕ} (hjn : j
   rw [hpow]
   field_simp
 
-/-- **The integral normalization (5.8)**: if `α = a/u` and `r = D(α + β)`, then
+/-- **The integral normalization (5.5)**: if `α = a/u` and `r = D(α + β)`, then
 `K_n(X) = u^n n! P_n^{(α,β)}(1 + (2D/u) X)`. -/
 theorem integralJacobi_map (a u D r : ℤ) (β : ℚ) (n : ℕ) (hu : u ≠ 0)
     (hr : (r : ℚ) = D * ((a : ℚ) / u + β)) :
@@ -134,7 +134,7 @@ theorem integralJacobi_map (a u D r : ℤ) (β : ℚ) (n : ℕ) (hu : u ≠ 0)
   simp only [C_mul]
   ring
 
-/-- The quadratic form of (5.8) used in Proposition 5.2:
+/-- The quadratic form of (5.5) used in Proposition 5.2:
 `K_n(c' X^2) = u^n n! P_n^{(α,β)}(1 + (2Dc'/u) X^2)`. -/
 theorem integralJacobi_map_comp_C_mul_X_sq (a u D r : ℤ) (β : ℚ) (n : ℕ) (hu : u ≠ 0)
     (hr : (r : ℚ) = D * ((a : ℚ) / u + β)) (c' : ℚ) :
@@ -148,7 +148,7 @@ theorem integralJacobi_map_comp_C_mul_X_sq (a u D r : ℤ) (β : ℚ) (n : ℕ) 
   congr 3
   ring
 
-/-- **The Kaneko–Zagier normalization (5.17)** (`D = 6`, `r = 2λ + 3μ`):
+/-- **The Kaneko–Zagier normalization (5.16)** (`D = 6`, `r = 2λ + 3μ`):
 `K_n^{λ,μ}(X) = 3^n n! P_n^{(λ/3,μ/2)}(4X + 1)`. -/
 theorem integralJacobi_kanekoZagier (l μ : ℤ) (n : ℕ) :
     (integralJacobi l 3 6 (2 * l + 3 * μ) n).map (Int.castRingHom ℚ) =
@@ -194,7 +194,7 @@ theorem integralJacobi_coeff_recurrence (a u D r : ℤ) (n j : ℕ) :
 
 /-- **The differential equation of `K_n`** over `ℤ`:
 `X (D X + u) K'' + [(a + u) + (r + 2D) X] K' = n (D n + r + D) K`. This is the Jacobi
-equation (5.6) after the substitution `x = 1 + (2D/u) X` (when `r = D(a/u + β)`), but it holds
+equation (5.3) after the substitution `x = 1 + (2D/u) X` (when `r = D(a/u + β)`), but it holds
 for all integers `a, u, D, r`. -/
 theorem integralJacobi_ode (a u D r : ℤ) (n : ℕ) :
     X * (C D * X + C u) * derivative (derivative (integralJacobi a u D r n)) +
@@ -338,9 +338,9 @@ theorem jacobiCycleIndex_eq (p n : ℕ) (D r : ℤ) :
     jacobiCycleIndex p n D r = ((p : ℤ) - r) / D - n := (rfl)
 
 /-- **The hypotheses of Proposition 5.2**, for `α = a/u`, `β = b/v`
-with `u, v > 0`, a positive integer `D` with `r = D(α + β)` (5.7), and an odd prime `p`:
-(5.9) `p > n`, `p ∤ uvD`, `0 < |uk + a| < p` and `0 < |vk + b| < p` for `1 ≤ k ≤ n`;
-(5.10) `0 < D(n+1) + r`, `2Dn + r < 2p`, `p ≡ r (mod D)`; and `1 ≤ k₀ = (p - r)/D - n ≤ n`. -/
+with `u, v > 0`, a positive integer `D` with `r = D(α + β)` (5.4), and an odd prime `p`:
+(5.6) `p > n`, `p ∤ uvD`, `0 < |uk + a| < p` and `0 < |vk + b| < p` for `1 ≤ k ≤ n`;
+(5.7) `0 < D(n+1) + r`, `2Dn + r < 2p`, `p ≡ r (mod D)`; and `1 ≤ k₀ = (p - r)/D - n ≤ n`. -/
 structure JacobiCycleHypotheses (p n : ℕ) (a u b v D r : ℤ) : Prop where
   prime : p.Prime
   odd : p ≠ 2

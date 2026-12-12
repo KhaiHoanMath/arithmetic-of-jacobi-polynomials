@@ -7,7 +7,7 @@ public import Mathlib
 # Restriction to a splitting field preserves inertia
 
 Two generic facts used to carry inertia membership between splitting fields (the local-to-global
-step of Lemma 5.1 and Lemma 5.16, and the affine transport of Proposition 5.2):
+step of Lemma 5.1 and Lemma 5.13, and the affine transport of Proposition 5.2):
 
 * contraction along a ring homomorphism preserves lying over an ideal of `ℤ`
   (`liesOver_comap_int`);

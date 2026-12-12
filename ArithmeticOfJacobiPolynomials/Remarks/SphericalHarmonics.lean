@@ -9,7 +9,7 @@ import Mathlib.Tactic.LinearCombination
 
 /-!
 # The spherical modes are restrictions of harmonic homogeneous polynomials
-(§1.5)
+(§6.3)
 
 The manuscript identifies the modes of degree `ℓ` and order `0 ≤ r ≤ ℓ` with
 `ρ^ℓ e^{irφ} (sin θ)^r P_ℓ^{(r)}(cos θ)` (up to normalization). We make this explicit: with
@@ -132,7 +132,7 @@ theorem sphericalPoint_two (ρ θ φ : ℝ) :
     sphericalPoint ρ θ φ 2 = (ρ : ℂ) * (Real.cos θ : ℂ) := by
   simp [sphericalPoint]
 
-/-- **Spherical coordinates (§1.5).** At `(ρ sin θ cos φ, ρ sin θ sin φ, ρ cos θ)` the
+/-- **Spherical coordinates (§6.3).** At `(ρ sin θ cos φ, ρ sin θ sin φ, ρ cos θ)` the
 solid harmonic `solidMode ℓ r` equals `ρ^ℓ e^{irφ} (sin θ)^r P_ℓ^{(r)}(cos θ)`. -/
 theorem eval_sphericalPoint_solidMode (ℓ r : ℕ) (h : r ≤ ℓ) (ρ θ φ : ℝ) :
     MvPolynomial.eval (sphericalPoint ρ θ φ) (solidMode ℓ r) =
@@ -181,7 +181,7 @@ theorem eval_sphericalPoint_one_solidMode (ℓ r : ℕ) (h : r ≤ ℓ) (θ φ :
     MvPolynomial.eval (sphericalPoint 1 θ φ) (solidMode ℓ r) = sphericalMode ℓ r θ φ := by
   rw [eval_sphericalPoint_solidMode ℓ r h, Complex.ofReal_one, one_pow, one_mul]
 
-/-- **§1.5.** For `0 ≤ r ≤ ℓ` the spherical mode
+/-- **§6.3.** For `0 ≤ r ≤ ℓ` the spherical mode
 `e^{irφ} (sin θ)^r P_ℓ^{(r)}(cos θ)` is the restriction to the unit sphere of a nonzero
 harmonic polynomial, homogeneous of degree `ℓ`, whose value at radius `ρ` is `ρ^ℓ` times the
 mode. -/

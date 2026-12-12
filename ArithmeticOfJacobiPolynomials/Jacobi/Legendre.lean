@@ -231,7 +231,7 @@ theorem reducedLegendre_eq_sum (m δ : ℕ) (hδ : δ ≤ 1) :
     omega
   rw [reducedLegendre_eq, h2, mul_divByMonic_cancel_left _ (monic_X_pow δ)]
 
-/-- The integral polynomial `J_n^ε(T) = ∑_{j=0}^n C(n,j) ∏_{k=1}^n (2j+2k+ε) T^j` of (5.12). -/
+/-- The integral polynomial `J_n^ε(T) = ∑_{j=0}^n C(n,j) ∏_{k=1}^n (2j+2k+ε) T^j` of (5.13). -/
 noncomputable def legendreJ (ε : ℤ) (n : ℕ) : ℤ[X] :=
   ∑ j ∈ range (n + 1), C ((n.choose j : ℤ) * ∏ k ∈ Icc 1 n, (2 * (j : ℤ) + 2 * k + ε)) * X ^ j
 
@@ -239,7 +239,7 @@ theorem legendreJ_eq (ε : ℤ) (n : ℕ) : legendreJ ε n =
     ∑ j ∈ range (n + 1), C ((n.choose j : ℤ) * ∏ k ∈ Icc 1 n, (2 * (j : ℤ) + 2 * k + ε)) *
       X ^ j := (rfl)
 
-/-- The product identity behind (5.13):
+/-- The product identity behind (5.14):
 `2^{n+δ} ∏_{k=1}^n (2j+2k+2δ-1) (n+j+δ)! (2j+δ)! = j! (2n+2j+2δ)!`. -/
 theorem two_pow_mul_prod_mul_factorial (n j δ : ℕ) (hδ : δ ≤ 1) :
     (2 : ℚ) ^ (n + δ) * (∏ k ∈ Icc 1 n, (2 * (j : ℚ) + 2 * k + 2 * δ - 1)) *
@@ -263,7 +263,7 @@ theorem two_pow_mul_prod_mul_factorial (n j δ : ℕ) (hδ : δ ≤ 1) :
     push_cast
     linear_combination (2 * (2 * (j : ℚ) + 2 * n + 2 * δ + 1) * (n + j + δ + 1)) * ih
 
-/-- The scalar identity behind (5.13): the coefficient of `T^j` in `J_n^ε`, times `(-1)^j`,
+/-- The scalar identity behind (5.14): the coefficient of `T^j` in `J_n^ε`, times `(-1)^j`,
 equals `(-2)^n n!` times the coefficient of `x^{2j}` in `L_{2n+δ}`. -/
 theorem legendreJ_coeff_identity (i j δ : ℕ) (hδ : δ ≤ 1) :
     ((j + i).choose j : ℚ) * (∏ k ∈ Icc 1 (j + i), (2 * (j : ℚ) + 2 * k + 2 * δ - 1)) *
@@ -327,7 +327,7 @@ theorem legendreJ_coeff_identity (i j δ : ℕ) (hδ : δ ≤ 1) :
         rw [hs]
     _ = _ := by ring
 
-/-- **Eq. (5.13).** For `δ ∈ {0,1}` and `ε = 2δ - 1`,
+/-- **Eq. (5.14).** For `δ ∈ {0,1}` and `ε = 2δ - 1`,
 `J_n^ε(-x^2) = (-2)^n n! L_{2n+δ}(x)`. -/
 theorem legendreJ_comp_neg_X_sq (n δ : ℕ) (hδ : δ ≤ 1) :
     ((legendreJ (2 * (δ : ℤ) - 1) n).map (Int.castRingHom ℚ)).comp (-X ^ 2) =

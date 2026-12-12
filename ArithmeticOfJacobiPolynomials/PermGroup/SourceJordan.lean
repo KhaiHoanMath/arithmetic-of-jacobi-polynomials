@@ -6,7 +6,7 @@ public import ArithmeticOfJacobiPolynomials.External
 /-!
 # Jordan's prime-cycle theorem and its relation to Jones's theorem
 
-The manuscript ends the proof of Lemma 5.16 with "Jordan's theorem gives `A_n`
+The manuscript ends the proof of Lemma 5.13 with "Jordan's theorem gives `A_n`
 [Jones, Theorem 1.1]". `JordanPrimeCycleTheorem` is that classical statement (a primitive group
 containing a cycle of prime length with at least three fixed points contains `A_n`).
 `JonesCycleTheorem` ([Jones, Corollary 1.3]) is the extension without the primality condition and

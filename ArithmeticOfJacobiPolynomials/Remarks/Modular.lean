@@ -7,7 +7,7 @@ public import ArithmeticOfJacobiPolynomials.Jacobi.IntegralNormalization
 public import ArithmeticOfJacobiPolynomials.Jacobi.MonicEndpoint
 
 /-!
-# The modular normalization of §6.4 and (5.18)
+# The modular normalization of §6.4 and (5.17)
 
 Statements about the polynomials displayed in §5.4 and §6.4.
 The modular-form assertions of §6.4 (the solutions `F_k`, their Fourier constant terms, and
@@ -25,7 +25,7 @@ polynomials. Here `r = 2λ + 3μ`, `e = 6 + r` and `ℓ = 12n + e` ((6.4), §6.4
 * `kanekoZagierLeading_sub_one_eq`: for prime `ℓ`, `A_{n,r} ≡ 1 (mod ℓ)`, in the form
   `A_{n,r} - 1 = ℓ a / b` with integers `a, b` and `ℓ ∤ b`;
 * `kanekoZagierModularPoly_eq_integralJacobi`: `F̃_{ℓ-1}(Y) = (576^n/n!) K_n^{λ,μ}(-Y/3456)`
-  ((5.18), §5.4), with `K_n^{λ,μ}` the integral normalization (5.17);
+  ((5.17), §5.4), with `K_n^{λ,μ}` the integral normalization (5.16);
 * `one_sub_pow_mul_legendreP_eval`: `(1-z)^m P_m((1+z)/(1-z)) = ∑_j binom(m,j)^2 z^j`
   (the Hasse-polynomial identity of §6.4; the supersingular interpretation [BM, §1] is cited
   literature and not formalized).
@@ -164,9 +164,9 @@ theorem kanekoZagierLeading_sub_one_eq {l μ : ℤ} (hl : l = 1 ∨ l = -1) (hμ
     rw [eq_div_iff (mul_ne_zero h6n hf)]
     linear_combination (-1 : ℚ) ^ n * haq + (6 ^ n * (n.factorial : ℚ)) * hsq
 
-/-- **(5.18), §5.4.** `F̃_{ℓ-1}(Y) = (576^n/n!) K_n^{λ,μ}(-Y/3456)`, where
-`K_n^{λ,μ}` is the integral normalization (5.8) with `(a, u, D, r) = (λ, 3, 6, 2λ + 3μ)`, so
-that `K_n^{λ,μ}(X) = 3^n n! P_n^{(λ/3,μ/2)}(4X + 1)` ((5.17), §5.4). -/
+/-- **(5.17), §5.4.** `F̃_{ℓ-1}(Y) = (576^n/n!) K_n^{λ,μ}(-Y/3456)`, where
+`K_n^{λ,μ}` is the integral normalization (5.5) with `(a, u, D, r) = (λ, 3, 6, 2λ + 3μ)`, so
+that `K_n^{λ,μ}(X) = 3^n n! P_n^{(λ/3,μ/2)}(4X + 1)` ((5.16), §5.4). -/
 theorem kanekoZagierModularPoly_eq_integralJacobi (l μ : ℤ) (n : ℕ) :
     kanekoZagierModularPoly l μ n = C ((576 : ℚ) ^ n / n.factorial) *
       ((integralJacobi l 3 6 (2 * l + 3 * μ) n).map (Int.castRingHom ℚ)).comp
@@ -186,7 +186,7 @@ theorem kanekoZagierModularPoly_eq_integralJacobi (l μ : ℤ) (n : ℕ) :
     ring
 
 
-/-- **§5.4, after (5.18): `F̃_{ℓ-1}` and `K_n^{λ,μ}` are irreducible together.** -/
+/-- **§5.4, after (5.17): `F̃_{ℓ-1}` and `K_n^{λ,μ}` are irreducible together.** -/
 theorem irreducible_kanekoZagierModularPoly_iff (l μ : ℤ) (n : ℕ) :
     Irreducible (kanekoZagierModularPoly l μ n) ↔
       Irreducible ((integralJacobi l 3 6 (2 * l + 3 * μ) n).map (Int.castRingHom ℚ)) := by
@@ -197,7 +197,7 @@ theorem irreducible_kanekoZagierModularPoly_iff (l μ : ℤ) (n : ℕ) :
   exact irreducible_C_mul_comp_affine_iff _ (c := 0)
     (by positivity) (by norm_num)
 
-/-- **§5.4, after (5.18): `F̃_{ℓ-1}` and `K_n^{λ,μ}` have isomorphic splitting fields over `ℚ`.**
+/-- **§5.4, after (5.17): `F̃_{ℓ-1}` and `K_n^{λ,μ}` have isomorphic splitting fields over `ℚ`.**
 Together with `irreducible_kanekoZagierModularPoly_iff` this is the sentence "these polynomials
 therefore have the same irreducibility behavior and isomorphic splitting fields over `ℚ`". -/
 noncomputable def kanekoZagierModularPolySplittingFieldEquiv (l μ : ℤ) (n : ℕ) :

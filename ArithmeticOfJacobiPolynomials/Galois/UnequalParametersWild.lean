@@ -5,7 +5,7 @@ public import ArithmeticOfJacobiPolynomials.Galois.InertiaCycle
 public import ArithmeticOfJacobiPolynomials.Galois.GaloisBridge
 
 /-!
-# The wild inertia cycle in the proof of Lemma 5.16
+# The wild inertia cycle in the proof of Lemma 5.13
 
 Let `f = c F` with `F ∈ ℤ[X]` of degree `N < 2p`, `p ∤ lc F`, `p ∣ [x^i] F` for `i < p`,
 `p ∥ F(0)` and `p ∤ [x^p] F`. In the manuscript the reduction `F̄ = x^p Ḡ` lifts by Hensel's lemma
@@ -15,7 +15,7 @@ an element of order `p` is a single `p`-cycle because `N < 2p`.
 
 The global valuation argument below proves the same inertia conclusion from these polynomial
 hypotheses. It gives the `p`-cycle results in `UnequalParametersFixedField`. `SourceWildCycle`
-follows the manuscript's Hensel argument for Lemma 5.16.
+follows the manuscript's Hensel argument for Lemma 5.13.
 
 We argue globally, inside the splitting field `K` of `f`, at a prime `P` of `𝓞 K` above `p` with
 valuation `v` (so `v p = exp (-e)`, `e = e(P/p) = |I_P|`):
@@ -104,7 +104,7 @@ theorem valuation_pow_eq_of_wild {p : ℕ} (hv : IsAdicAt v p) (hp : p.Prime) {f
 end Valuation
 
 open Classical in
-/-- **The wild inertia cycle** (proof of Lemma 5.16). Let `f = c F` with
+/-- **The wild inertia cycle** (proof of Lemma 5.13). Let `f = c F` with
 `c ≠ 0` and `F ∈ ℤ[X]` of degree `< 2p`, where `p` is prime, `p ∤ lc F`, `p` divides the
 coefficients of `x^i` for `i < p`, `p² ∤ F(0)` and `p ∤ [x^p] F`. For every prime `P` of the ring
 of integers of the splitting field of `f` lying over `p`, some element of the inertia group
@@ -210,7 +210,7 @@ theorem exists_isCycle_galPerm_mem_inertia_of_wild {p : ℕ} (hp : p.Prime) {f :
   rw [← hcyc.orderOf, hord]
 
 open Classical in
-/-- **The wild cycle** (proof of Lemma 5.16): under the hypotheses of
+/-- **The wild cycle** (proof of Lemma 5.13): under the hypotheses of
 `exists_isCycle_galPerm_mem_inertia_of_wild`, `Gal(f/ℚ)` contains an element acting on the roots
 of `f` as a single `p`-cycle. -/
 theorem exists_isCycle_galPerm_of_wild {p : ℕ} (hp : p.Prime) {f : ℚ[X]} {fZ : ℤ[X]} {c : ℚ}

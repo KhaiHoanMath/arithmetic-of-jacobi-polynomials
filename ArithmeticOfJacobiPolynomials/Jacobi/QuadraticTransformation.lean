@@ -7,13 +7,13 @@ public import ArithmeticOfJacobiPolynomials.External
 public import Mathlib.Algebra.Polynomial.Expand
 
 /-!
-# The Gegenbauer–Jacobi bridge (5.33)
+# The Gegenbauer–Jacobi bridge (5.24)
 
-Proof of Corollary 1.7, first step: from the quadratic
+Proof of Corollary 1.6, first step: from the quadratic
 transformations [DLMF, 18.7.15–18.7.16] (the cited `GegenbauerQuadraticTransformation`) and
 the Jacobi reflection (`jacobiP_comp_neg_X`),
 `F_{m,r,δ}(X) = (-1)^m 2^δ (r+1/2)_{m+δ}/(δ+1/2)_m · J_m(1 - 2X²)`,
-`J_m = P_m^{(δ-1/2, r)}` (§5.7), and correspondingly
+`J_m = P_m^{(δ-1/2, r)}` (§5.6), and correspondingly
 `Q_{m,r,δ}(T) = (same scalar) · J_m(1 - 2T)` for the polynomial `Q_{m,r,δ}` with
 `F_{m,r,δ}(x) = Q_{m,r,δ}(x²)`.
 -/
@@ -26,7 +26,7 @@ namespace ArithmeticOfJacobiPolynomials
 
 open Polynomial
 
-/-- The scalar `(-1)^m 2^δ (r+1/2)_{m+δ} / (δ+1/2)_m` of (5.33). -/
+/-- The scalar `(-1)^m 2^δ (r+1/2)_{m+δ} / (δ+1/2)_m` of (5.24). -/
 noncomputable def gegenbauerBridgeScalar (m r δ : ℕ) : ℚ :=
   (-1) ^ m * 2 ^ δ * (ascPochhammer ℚ (m + δ)).eval ((r : ℚ) + 1 / 2) /
     (ascPochhammer ℚ m).eval ((δ : ℚ) + 1 / 2)
@@ -44,7 +44,7 @@ theorem gegenbauerBridgeScalar_ne_zero (m r δ : ℕ) : gegenbauerBridgeScalar m
   exact div_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ (by norm_num))
     (pow_ne_zero _ (by norm_num))) h1.ne') h2.ne'
 
-/-- **The bridge (5.33)** (§5.7), conditional on the cited quadratic
+/-- **The bridge (5.24)** (§5.6), conditional on the cited quadratic
 transformations [DLMF, 18.7.15–18.7.16]: for `δ ∈ {0,1}`,
 `F_{m,r,δ} = (-1)^m 2^δ (r+1/2)_{m+δ}/(δ+1/2)_m · P_m^{(δ-1/2, r)}(1 - 2X²)`. -/
 theorem reducedGegenbauer_eq_jacobiP_comp (hQ : GegenbauerQuadraticTransformation)

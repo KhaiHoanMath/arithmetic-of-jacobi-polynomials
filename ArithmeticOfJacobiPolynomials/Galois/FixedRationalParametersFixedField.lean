@@ -6,18 +6,18 @@ public import ArithmeticOfJacobiPolynomials.Galois.InertiaMembership
 public import ArithmeticOfJacobiPolynomials.Galois.FixedFieldDisjointness
 
 /-!
-# Theorem 1.6: fixed number fields (Corollary 5.14)
+# Theorem D.1: fixed number fields (Corollary D.3)
 
 For a fixed number field `E` and `c ∈ ℚ^×`, for all large `n` the splitting fields of the
 dominant factor `h_n` of `P_n^{(α,β)}` and of `h_n(1 + cX²)` are linearly disjoint from `E`
-(Corollary 5.14; `fixedField_isDominant_jacobiP`, unfolded form). Following the manuscript,
+(Corollary D.3; `fixedField_isDominant_jacobiP`, unfolded form). Following the manuscript,
 the cycles of Proposition 5.2 lie in inertia groups at the selected primes
 (`exists_isCycle_galPerm_jacobiP_mem_inertia`), restriction to the splitting field of `h_n` (or
 `h_n(1 + cX²)`) keeps them in inertia groups (`restrict_mem_inertia_comap`), and a normal
 subgroup containing them is everything (Lemma 5.6); the fixed-field tool
 `FixedFieldDisjointness.exists_bound_fixedField` turns this into linear disjointness.
 
-`fixedRationalParameters_unfolded` packages all assertions of Theorem 1.6 with the dominant-factor
+`fixedRationalParameters_unfolded` packages all assertions of Theorem D.1 with the dominant-factor
 and denominator conditions unfolded.
 -/
 
@@ -105,10 +105,10 @@ theorem exists_inertia_restrict {F H : ℚ[X]} (hF : F ≠ 0) (hHF : H ∣ F) {p
     (algebraMap H.SplittingField F.SplittingField)) P (Ideal.span {(p : ℤ)})
   exact ⟨_, inferInstance, hlies, _, hI, h1, h2⟩
 
-/-! ### Inertia cycles for the primes (5.20) -/
+/-! ### Inertia cycles for the primes (D.3) -/
 
 open Classical in
-/-- **Proposition 5.2 (inertia form) for the primes (5.20).** -/
+/-- **Proposition 5.2 (inertia form) for the primes (D.3).** -/
 theorem exists_inertia_isCycle_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
     (hp : p.Prime) (h1 : (α + β).den * n + cycleBound α β < p)
     (h2 : 2 * (p + cycleBound α β) ≤ 3 * ((α + β).den * n))
@@ -144,7 +144,7 @@ theorem exists_inertia_isCycle_of_eligible {α β : ℚ} (hcond : DenomCond α �
   omega
 
 open Classical in
-/-- **Proposition 5.2 (quadratic, inertia form) for the primes (5.20).** -/
+/-- **Proposition 5.2 (quadratic, inertia form) for the primes (D.3).** -/
 theorem exists_inertia_isCycle_comp_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
     (hp : p.Prime) (h1 : (α + β).den * n + cycleBound α β < p)
     (h2 : 2 * (p + cycleBound α β) ≤ 3 * ((α + β).den * n))
@@ -187,7 +187,7 @@ theorem exists_inertia_isCycle_comp_of_eligible {α β : ℚ} (hcond : DenomCond
   have := H.index_le_n
   omega
 
-/-! ### Corollary 5.14 -/
+/-! ### Corollary D.3 -/
 
 /-- A nonzero multiple `f = h k` can be written `f = κ h g` with `g` monic. -/
 theorem exists_monic_cofactor {f h : ℚ[X]} (hf : f ≠ 0) (hdvd : h ∣ f) :
@@ -204,7 +204,7 @@ theorem exists_monic_cofactor {f h : ℚ[X]} (hf : f ≠ 0) (hdvd : h ∣ f) :
   linear_combination (-(h * k)) * e
 
 open Classical in
-/-- **Corollary 5.14** (unfolded form). For a fixed number field `E` and
+/-- **Corollary D.3** (unfolded form). For a fixed number field `E` and
 `c ∈ ℚ^×`, for all large `n` the splitting fields of the dominant factor `h` of `P_n^{(α,β)}`
 and of `h(1 + cX²)` are linearly disjoint from `E` over `ℚ`. In particular (the second sentence
 of the corollary) `h` and `h(1 + cX²)` remain irreducible over `E`, with groups `S_M` and `W_M`
@@ -327,9 +327,9 @@ theorem fixedField_isDominant_jacobiP (hBMOR : BMORPrimeCountingBound)
   obtain ⟨hF₂, hI₂, -, hW₂⟩ := hR₂
   exact ⟨hF₁, hF₂, hI₁ hhd.2.1, hS₁ hS, hI₂ hIrrC, hW₂ hW⟩
 
-/-! ### Theorem 1.6 -/
+/-! ### Theorem D.1 -/
 
-/-- **Theorem 1.6**, with the dominant-factor and denominator conditions unfolded
+/-- **Theorem D.1**, with the dominant-factor and denominator conditions unfolded
 (`IsDominant`, `DenomCond`; these are `ArithmeticOfJacobiPolynomials.IsDominantFactor` and
 `ArithmeticOfJacobiPolynomials.JacobiDenominatorCondition` verbatim).
 

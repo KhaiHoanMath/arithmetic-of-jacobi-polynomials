@@ -10,16 +10,16 @@ public import Mathlib.Analysis.Normed.Field.Basic
 Let `F = a ∏_{i=1}^d (X - ξ_i)` with `a ≠ 0` and let `G` be a polynomial of degree `e` over a
 field. For `H = F G`, differentiating at the roots of `F` gives `H'(ξ_i) = F'(ξ_i) G(ξ_i)`, and
 `F'(ξ_i) = a ∏_{j ≠ i} (ξ_i - ξ_j)`. Together with `Res(F, G) = a^e ∏_i G(ξ_i)` this yields the
-identity (1.7) of the manuscript (§1.4, cf. [Deng, Lemma 5.3]):
+identity (1.5) of the manuscript (§1.3, cf. [Deng, Lemma 5.3]):
 `|Res(F, G)| = |a|^{e-d} ∏_i |H'(ξ_i)| / ∏_{i<j} |ξ_i - ξ_j|^2` for simple roots and `d ≤ e`.
 
 ## Main results
 
 * `resultant_C_mul_prod_X_sub_C`: `Res(F, G) = a^e ∏_i G(ξ_i)`.
 * `prod_eval_derivative_mul_eq`: `∏_i H'(ξ_i) = a^d (∏_{i ≠ j} (ξ_i - ξ_j)) ∏_i G(ξ_i)`.
-* `resultant_mul_prod_eq_prod_eval_derivative`: the identity (1.7) in multiplicative form over
+* `resultant_mul_prod_eq_prod_eval_derivative`: the identity (1.5) in multiplicative form over
   any field, with the ordered-pair product `∏_{i ≠ j} (ξ_i - ξ_j) = ∏_{i<j} (-(ξ_i - ξ_j)^2)`.
-* `norm_resultant_eq_div`: the identity (1.7) over a normed field such as `ℝ` or `ℂ`.
+* `norm_resultant_eq_div`: the identity (1.5) over a normed field such as `ℝ` or `ℂ`.
 * `abs_resultant_eq_div`: the real form, with `V = ∏_{i<j} (ξ_i - ξ_j)^2`.
 -/
 
@@ -123,7 +123,7 @@ theorem prod_prod_erase_sub_eq {d : ℕ} (α : Fin d → K) :
   rw [prod_prod_erase_eq_prod_prod_lt (fun i j => α i - α j)]
   congr 1; ext i; congr 1; ext j; ring
 
-/-- **The resultant–derivative identity (1.7), multiplicative form, over a field.**
+/-- **The resultant–derivative identity (1.5), multiplicative form, over a field.**
 For `F = a ∏_{i=1}^d (X - ξ_i)` with `a ≠ 0`, `G` of degree `e` and `H = F G`,
 `Res(F, G) · a^d · ∏_{i<j} (-(ξ_i - ξ_j)^2) = a^e ∏_i H'(ξ_i)`. -/
 theorem resultant_mul_prod_eq_prod_eval_derivative {d : ℕ} {a : K} (ha : a ≠ 0)
@@ -141,7 +141,7 @@ section Normed
 
 variable {K : Type*} [NormedField K]
 
-/-- **The resultant–derivative identity (1.7) over a normed field** (e.g. `ℝ` or `ℂ`).
+/-- **The resultant–derivative identity (1.5) over a normed field** (e.g. `ℝ` or `ℂ`).
 For `F = a ∏_{i=1}^d (X - ξ_i)` with `a ≠ 0` and distinct roots `ξ_i`, `G` of degree `e ≥ d`
 and `H = F G`,
 `‖Res(F, G)‖ = ‖a‖^{e-d} ∏_i ‖H'(ξ_i)‖ / ∏_{i<j} ‖ξ_i - ξ_j‖^2`. -/
@@ -168,7 +168,7 @@ theorem norm_resultant_eq_div {d : ℕ} {a : K} (ha : a ≠ 0) {α : Fin d → K
 
 end Normed
 
-/-- **The resultant–derivative identity (1.7) over `ℝ`.** For `F = a ∏_{i=1}^d (X - ξ_i)` with
+/-- **The resultant–derivative identity (1.5) over `ℝ`.** For `F = a ∏_{i=1}^d (X - ξ_i)` with
 `a ≠ 0` and distinct real roots, `G` of degree `e ≥ d` and `H = F G`,
 `|Res(F, G)| = |a|^{e-d} ∏_i |H'(ξ_i)| / V` with `V = ∏_{i<j} (ξ_i - ξ_j)^2`. -/
 theorem abs_resultant_eq_div {d : ℕ} {a : ℝ} (ha : a ≠ 0) {α : Fin d → ℝ}

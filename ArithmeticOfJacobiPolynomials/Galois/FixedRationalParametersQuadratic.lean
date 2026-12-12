@@ -7,16 +7,15 @@ public import ArithmeticOfJacobiPolynomials.Galois.Transitivity
 public import ArithmeticOfJacobiPolynomials.PermGroup.SignKernel
 
 /-!
-# Theorem 1.6: the quadratic substitution (Section 5.4)
+# Theorem D.1: the quadratic substitution (Appendix D.1)
 
-For `c ∈ ℚ^×` and the dominant factor `h_n` of `f_n = P_n^{(α,β)} = κ_n h_n g_n` (Theorem 1.6,
-Theorem 1.6), the polynomial `h_n(1 + cX²)` is irreducible with Galois group `W_{M_n}`, and
+For `c ∈ ℚ^×` and the dominant factor `h_n` of `f_n = P_n^{(α,β)} = κ_n h_n g_n` (Theorem D.1), the polynomial `h_n(1 + cX²)` is irreducible with Galois group `W_{M_n}`, and
 restriction `Gal(h_n(1+cX²) g_n(1+cX²)/ℚ) → Gal(h_n(1+cX²)/ℚ) × Gal(g_n(1+cX²)/ℚ)` is
 bijective, for all large `n` (`quadratic_isDominant_jacobiP`, stated with the dominant-factor and
 denominator conditions unfolded).
 
 The proof follows the manuscript: the quadratic part of Proposition 5.2 gives single
-`2d_p`-cycles on the roots of `f_n(1 + cX²)` for the primes (5.20); their supports lie above the
+`2d_p`-cycles on the roots of `f_n(1 + cX²)` for the primes (D.3); their supports lie above the
 large orbit, i.e. on the roots of `h_n(1 + cX²)` (`aeval_eq_zero_of_isCycle_comp`); a cycle with
 `d_p` odd and the squares bridge give `W_M` by Lemma 5.5 (`galoisGroupIsWreath_comp`); cycles
 with `d_p` of both parities and Lemma 5.6 (2) give the product
@@ -249,7 +248,7 @@ theorem irreducible_comp_affine {h : ℚ[X]} (hirr : Irreducible h) {c : ℚ} (h
   exact hirr.map _
 
 open Classical in
-/-- **`Gal(h(1+cX²)/ℚ) = W_M`** (proof of Theorem 1.6, quadratic substitution). If `h` is
+/-- **`Gal(h(1+cX²)/ℚ) = W_M`** (proof of Theorem D.1, quadratic substitution). If `h` is
 irreducible with `Gal(h/ℚ) = S_M` and `h(1) ≠ 0`, and `Gal(h(1+cX²)/ℚ)` contains a single
 `2d`-cycle with `d` odd and `d < M`, then `h(1+cX²)` is irreducible with group `W_M`
 (squares bridge and Lemma 5.5). -/
@@ -293,7 +292,7 @@ theorem galoisGroupIsWreath_comp {h H : ℚ[X]} (hirr : Irreducible h)
     h0, hneg, hN⟩
 
 open Classical in
-/-- **The product after quadratic substitution** (proof of Theorem 1.6). If `Gal(H/ℚ) = W_M`
+/-- **The product after quadratic substitution** (proof of Theorem D.1). If `Gal(H/ℚ) = W_M`
 on `2M` nonzero roots closed under negation and some `ρ₁, ρ₂ ∈ Gal(HG)` restrict trivially to
 `G` and to single `2d₁`- and `2d₂`-cycles on the roots of `H`, `d₁` even, `d₂` odd,
 `1 ≤ dᵢ < M`, then restriction `Gal(HG) → Gal(H) × Gal(G)` is bijective (Lemma 5.6 (2)). -/
@@ -388,7 +387,7 @@ theorem gcd_num_two_den {α β : ℚ} (hcond : DenomCond α β) :
   exact h2.mul_right hr
 
 open Classical in
-/-- **Proposition 5.2, quadratic part, for the primes (5.20).** For `c ≠ 0` with `v_p(c) = 0`,
+/-- **Proposition 5.2, quadratic part, for the primes (D.3).** For `c ≠ 0` with `v_p(c) = 0`,
 `Gal(P_n^{(α,β)}(1 + cX²)/ℚ)` contains a single `2d_p`-cycle. -/
 theorem exists_isCycle_comp_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
     (hp : p.Prime) (h1 : (α + β).den * n + cycleBound α β < p)
@@ -423,7 +422,7 @@ theorem exists_isCycle_comp_of_eligible {α β : ℚ} (hcond : DenomCond α β) 
   omega
 
 open Classical in
-/-- The data attached to one prime of (5.20) after quadratic substitution: an element of
+/-- The data attached to one prime of (D.3) after quadratic substitution: an element of
 `Gal(h(1+cX²) g(1+cX²))` restricting trivially to `g(1+cX²)` and to a single `2d_p`-cycle on
 the roots of `h(1+cX²)`. -/
 theorem exists_restrictProd_comp_of_eligible {α β : ℚ} (hcond : DenomCond α β) {n p : ℕ}
@@ -458,7 +457,7 @@ theorem exists_restrictProd_comp_of_eligible {α β : ℚ} (hcond : DenomCond α
   rw [hρc, hcard]
 
 open Classical in
-/-- **Theorem 1.6, the quadratic substitution** (unfolded form). Fix `c ∈ ℚ^×`. For all large
+/-- **Theorem D.1, the quadratic substitution** (unfolded form). Fix `c ∈ ℚ^×`. For all large
 `n` and every factorization `P_n^{(α,β)} = κ h g` with `h` dominant, `h(1 + cX²)` is irreducible
 with Galois group `W_{M_n}`, and restriction
 `Gal(h(1+cX²) g(1+cX²)/ℚ) → Gal(h(1+cX²)/ℚ) × Gal(g(1+cX²)/ℚ)` is bijective.

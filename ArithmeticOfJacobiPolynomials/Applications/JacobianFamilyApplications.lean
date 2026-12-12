@@ -16,10 +16,10 @@ Manuscript §6.5 applies Corollary 6.6 to four families by checking its hypothes
    (`arithmeticConclusions_kanekoZagierJacobi`, from Theorem 1.1);
 2. `P_d^{(a,b)}` for fixed unequal `a, b ∈ ℕ` and `d ≥ max {9, N(a,b)}`
    (`exists_arithmeticConclusions_jacobiP`, from Theorem 1.3);
-3. every dominant factor of `P_n^{(α,β)}` in Theorem 1.6, with its degree `≥ 9`, for all
+3. every dominant factor of `P_n^{(α,β)}` in Theorem D.1, with its degree `≥ 9`, for all
    `n ≥ N` (`exists_arithmeticConclusions_dominant_jacobiP`);
 4. the derivative families `Q_{m,r,δ}` for fixed `r`, `m ≥ max {9, N}` and `δ ∈ {0, 1}`
-   (`exists_arithmeticConclusions_reducedGegenbauerSquare`, from Corollary 1.7).
+   (`exists_arithmeticConclusions_reducedGegenbauerSquare`, from Corollary 1.6).
 
 The `ZarhinHypotheses` theorems verify the arithmetic hypotheses.
 `JacobianArithmeticCitations` bundles the general literature inputs, including Zarhin
@@ -107,7 +107,7 @@ theorem JacobianArithmeticCitations.exists_arithmeticConclusions_jacobiP
   obtain ⟨N, hN⟩ := exists_zarhinHypotheses_jacobiP hH hZ hJordan hEis hdisc hDusart hab
   exact ⟨N, fun d hd => C.familyArithmeticConclusions (hN d hd)⟩
 
-/-- **Dominant factors of Theorem 1.6** (§6.5). Under the denominator condition, there is
+/-- **Dominant factors of Theorem D.1** (§6.5). Under the denominator condition, there is
 a threshold `N` such that for every `n ≥ N` every dominant factor `h` of `P_n^{(α,β)}` has
 degree at least nine and Corollary 6.6 applies to `h`. -/
 theorem JacobianArithmeticCitations.exists_arithmeticConclusions_dominant_jacobiP
@@ -124,7 +124,7 @@ theorem JacobianArithmeticCitations.exists_arithmeticConclusions_dominant_jacobi
 
 /-- **Derivative families** (§6.5). For fixed `r` there is a threshold `N` such that
 Corollary 6.6 applies to `Q_{m,r,δ}` for every `m ≥ max {9, N}` and `δ ∈ {0, 1}`
-(Corollary 1.7 with `E = ℚ`). -/
+(Corollary 1.6 with `E = ℚ`). -/
 theorem JacobianArithmeticCitations.exists_arithmeticConclusions_reducedGegenbauerSquare
     (C : JacobianArithmeticCitations)
     (hQ : GegenbauerQuadraticTransformation) (hH : HansonLcmBound) (hZ : JacobiSimpleRealZeros)

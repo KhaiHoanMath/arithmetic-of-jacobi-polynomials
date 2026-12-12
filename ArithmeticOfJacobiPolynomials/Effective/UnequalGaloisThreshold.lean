@@ -10,9 +10,9 @@ public import Mathlib.Analysis.Polynomial.CauchyBound
 
 Theorem 1.3 asserts an *effectively computable* `N(a,b)` such that
 for `n ≥ N(a,b)` the polynomial `P_n^{(a,b)}` is irreducible with Galois group `S_n`. The
-proof of the Galois assertion (§5.6) needs, for `n = 2m + δ`, the hypotheses of
-Proposition 5.17: `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and
-`log |𝒲_δ(m)| < n/10`, where `𝒲_δ = A_δ C_δ` (`galoisNumerator`, (5.27)). We make both explicit
+proof of the Galois assertion (§5.5) needs, for `n = 2m + δ`, the hypotheses of
+Proposition 5.14: `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and
+`log |𝒲_δ(m)| < n/10`, where `𝒲_δ = A_δ C_δ` (`galoisNumerator`, (5.18)). We make both explicit
 (`s = a + b`, `Q = (s+3)^{2s+1}`):
 
 * **a coefficient bound** (`abs_coeff_centralA_le`, `centralMajorant_eval_one_le`): every
@@ -28,7 +28,7 @@ Proposition 5.17: `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and
   `mul_sqrt_add_lt_of_sq_le` gives `log |𝒲_δ(m)| < n/10` for `m ≥ (4P+2)²`,
   `P = 5 (2(2s+1)(s+2) + 2s)` (`log_abs_galoisNumerator_eval_lt`).
 
-The prime of Proposition 5.17 (§5.6, (5.29)) is then provided by
+The prime of Proposition 5.14 (§5.5, (5.19)) is then provided by
 `exists_prime_not_dvd_of_log_lt` ([Dusart10, Theorem 5.2]), for every `n` beyond the explicit
 threshold (`exists_galoisPrime_of_unequalGaloisThreshold_le`).
 
@@ -42,7 +42,7 @@ Main results:
 `irreducible_galoisGroupIsSymmetric_jacobiP_of_unequalGaloisThreshold_le`:
   **Theorem 1.3, effective form**;
 * `ArithmeticOfJacobiPolynomials.exists_galoisPrime_of_unequalGaloisThreshold_le`: the prime of
-  Proposition 5.17 for every `n ≥ unequalGaloisThreshold a b`.
+  Proposition 5.14 for every `n ≥ unequalGaloisThreshold a b`.
 
 Conditional on the cited literature of `unequalIntegralParameters`: [Hanson, Theorem 1]
 (`HansonLcmBound`), [DLMF, §18.2(vi)]
@@ -324,7 +324,7 @@ theorem ratCast_eval_map (A : ℤ[X]) (w : ℚ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [eq_intCast, eq_intCast, Rat.cast_mul, Rat.cast_pow, Rat.cast_intCast]
 
-/-- `C_δ(m) = 2^{K_{1-δ}} A_{1-δ}(m + δ - 1/2)` (5.27), as real numbers. -/
+/-- `C_δ(m) = 2^{K_{1-δ}} A_{1-δ}(m + δ - 1/2)` (5.18), as real numbers. -/
 theorem intCast_oppositeNumerator_eval_eq (a b δ m : ℕ) :
     (((oppositeNumerator a b δ).eval (m : ℤ) : ℤ) : ℝ) = 2 ^ centralK a b (1 - δ) *
       ((centralA a b (1 - δ)).map (Int.castRingHom ℝ)).eval ((m : ℝ) + δ - 1 / 2) := by
@@ -409,7 +409,7 @@ theorem abs_galoisNumerator_eval_le (a b δ m : ℕ) (hab : b < a) (hδ : δ ≤
           ((m : ℝ) + 1) ^ (a + b)) := mul_le_mul hA hC (abs_nonneg _) (by positivity)
     _ = _ := by ring
 
-/-- **The logarithmic estimate (5.28)**: `log |𝒲_δ(m)| < n/10` for
+/-- **The logarithmic estimate (5.23)**: `log |𝒲_δ(m)| < n/10` for
 `m ≥ (4P+2)²`, `P = galoisLogBound s`. -/
 theorem log_abs_galoisNumerator_eval_lt (a b δ m : ℕ) (hab : b < a) (hδ : δ ≤ 1)
     (hm : (4 * galoisLogBound (a + b) + 2) ^ 2 ≤ m) :
@@ -451,7 +451,7 @@ theorem log_abs_galoisNumerator_eval_lt (a b δ m : ℕ) (hab : b < a) (hδ : δ
   rw [Nat.cast_mul, Nat.cast_ofNat] at hlogW
   linarith [(Nat.cast_nonneg δ : (0 : ℝ) ≤ δ)]
 
-/-- **The hypotheses of Proposition 5.17 at an explicit range**: for `a > b ≥ 0` and
+/-- **The hypotheses of Proposition 5.14 at an explicit range**: for `a > b ≥ 0` and
 `m ≥ unequalGaloisMThreshold a b`, `n = 2m + δ ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and
 `log |𝒲_δ(m)| < n/10`. -/
 theorem galois_hypotheses_of_le {a b m δ : ℕ} (hab : b < a) (hδ : δ ≤ 1)
@@ -471,9 +471,9 @@ end EffectiveGalois
 
 open EffectiveGalois
 
-/-! ### The prime of Proposition 5.17 and Theorem 1.3 -/
+/-! ### The prime of Proposition 5.14 and Theorem 1.3 -/
 
-/-- **The prime of Proposition 5.17 at an explicit range** (§5.6, (5.29)). For `a > b ≥ 0`
+/-- **The prime of Proposition 5.14 at an explicit range** (§5.5, (5.19)). For `a > b ≥ 0`
 and `n = 2m + δ ≥ unequalGaloisThreshold a b` (`δ ∈ {0,1}`) there is a prime `p` with
 `3n/4 < p ≤ 7n/8` and `p ∤ 𝒲_δ(m)`. Conditional on [Dusart10, Theorem 5.2] (`hDusart`). -/
 theorem exists_galoisPrime_of_unequalGaloisThreshold_le (hDusart : DusartThetaBound)

@@ -7,7 +7,7 @@ public import Mathlib
 /-!
 # Inertia at unramified primes and linear disjointness (the fixed-field step)
 
-This file formalizes the argument of Corollary 5.14 (and of the fixed-field assertion of
+This file formalizes the argument of Corollary D.3 (and of the fixed-field assertion of
 Theorem 1.3) that turns inertia elements into linear disjointness from a fixed number field.
 
 Let `K/ℚ` be a finite Galois extension and `E` a number field with Galois closure `E'`.

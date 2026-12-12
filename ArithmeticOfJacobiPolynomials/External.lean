@@ -259,7 +259,7 @@ Source: [Dusart10, Theorem 5.2, column k = 2]. -/
 
 /-- The Jacobi discriminant value
 `2^{-n(n-1)} ∏_{h=1}^n h^{h-2n+2} (h+a)^{h-1} (h+b)^{h-1} (n+h+a+b)^{n-h}`
-of [DLMF, 18.16.19] (manuscript (5.31), §5.6). -/
+of [DLMF, 18.16.19] (manuscript (5.22), §5.5). -/
 noncomputable def jacobiDiscriminant (a b n : ℕ) : ℚ :=
   (2 : ℚ)⁻¹ ^ (n * (n - 1)) * ∏ h ∈ Finset.Icc 1 n,
     ((h : ℚ) ^ ((h : ℤ) - 2 * n + 2) * ((h : ℚ) + a) ^ (h - 1) * ((h : ℚ) + b) ^ (h - 1) *
@@ -444,11 +444,11 @@ theorem JacobiQuadraticTransformation.rat (h : JacobiQuadraticTransformation)
 A primitive permutation group of finite degree `n` containing a cycle with `k ≥ 3` fixed
 points contains the alternating group `A_n`. Qualifications: only the case `k ≥ 3` of the
 corollary is stated; a cycle is a nontrivial single cycle (`Equiv.Perm.IsCycle`), and its
-number of fixed points is `n` minus the size of its support. The proof of Lemma 5.16 does not use
+number of fixed points is `n` minus the size of its support. The proof of Lemma 5.13 does not use
 this hypothesis; it uses `JordanPrimeCycleTheorem`, as the manuscript does. This hypothesis is
 used where the manuscript cites [Jones, Corollary 1.3] for cycles of arbitrary length, namely
-for the even cycles of Proposition 5.7 and Theorem 1.6, and for the quoted Theorem 5.4; a result
-that combines those with Lemma 5.16 carries both hypotheses.
+for the even cycles of Proposition 5.7 and Theorem D.1, and for the quoted Theorem 5.4; a result
+that combines those with Lemma 5.13 carries both hypotheses.
 Source: [Jones, Corollary 1.3]. -/
 @[expose] def JonesCycleTheorem : Prop :=
   ∀ (α : Type) [Fintype α] [DecidableEq α] (G : Subgroup (Equiv.Perm α)),
@@ -461,7 +461,7 @@ A primitive permutation group of finite degree `n` containing a cycle of prime l
 least three points contains the alternating group `A_n`. Qualifications: a cycle is a nontrivial
 single cycle (`Equiv.Perm.IsCycle`), its length is the size of its support, and its number of
 fixed points is `n` minus that size. This is the classical theorem that the manuscript cites at
-the end of the proof of Lemma 5.16; it does not use the classification of finite simple groups.
+the end of the proof of Lemma 5.13; it does not use the classification of finite simple groups.
 Source: [Jones, Theorem 1.1]. -/
 @[expose] def JordanPrimeCycleTheorem : Prop :=
   ∀ (α : Type) [Fintype α] [DecidableEq α] (G : Subgroup (Equiv.Perm α)),

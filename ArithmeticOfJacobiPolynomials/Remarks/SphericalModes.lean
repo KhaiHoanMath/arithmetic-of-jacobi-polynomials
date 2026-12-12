@@ -5,7 +5,7 @@ public import ArithmeticOfJacobiPolynomials.Applications.ConeModes
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 /-!
-# Vanishing of spherical modes on the circular cone (§1.5)
+# Vanishing of spherical modes on the circular cone (§6.3)
 
 The manuscript describes the polar part of a spherical mode of degree `ℓ` and order `r` as
 `(sin θ)^r P_ℓ^{(r)}(cos θ)` (up to normalization; this identification with spherical harmonics is
@@ -116,7 +116,7 @@ theorem X_sq_sub_one_third_dvd_iff (P : ℚ[X]) :
     rw [mul_sub, ← C_mul]; norm_num
   rw [e, (C_mul_dvd (by norm_num : (3 : ℚ) ≠ 0))]
 
-/-- **§1.5.** The mode of degree `ℓ` and order `r` vanishes on the intersection
+/-- **§6.3.** The mode of degree `ℓ` and order `r` vanishes on the intersection
 of the cone `x² + y² - 2z² = 0` with the unit sphere (both latitudes `cos θ = ±1/√3`, all
 longitudes) iff `3x² - 1` divides `P_ℓ^{(r)}`; vanishing on one of the two latitudes already
 suffices (parity). -/

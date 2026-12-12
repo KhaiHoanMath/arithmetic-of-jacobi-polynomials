@@ -7,13 +7,13 @@ public import ArithmeticOfJacobiPolynomials.PermGroup.PrimeCriterion
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
-# Primes in progressions for fixed rational parameters (Section 5.4)
+# Primes in progressions for fixed rational parameters (Appendix D.1)
 
 * `exists_bmor_parameter`, `eventually_abs_sub_le_of_large_modulus`: for every `Z > 0` the
   parameters of [BMOR, Proposition 6.19] can be chosen (`κ₁ = κ₂ = κ₃ = (13Z + 14)^4`), so that
   `|π(x; q, a) - Li(x)/φ(q)| ≤ x/(4 (log x)^{Z+1})` for all large `x`, uniformly in the reduced
   classes, when `q ≥ 10^5`.
-* **Lemma 5.13**, `exists_prime_modEq_Ioc`: for fixed `q ≥ 2` and
+* **Lemma D.2**, `exists_prime_modEq_Ioc`: for fixed `q ≥ 2` and
   `A > 0`, every interval `(x, x + x/(log x)^A]` with `x` large contains a prime in each reduced
   class modulo `q`, with a threshold uniform in the class. As in the source, the modulus is
   raised to `Q = q^17 ≥ 10^5` and [BMOR, Proposition 6.19] is applied with `Z = A + 1`.
@@ -122,9 +122,9 @@ theorem eventually_abs_sub_le_of_large_modulus (h619 : BMORLargeModulusPrimeCoun
   have hpos : 0 < Real.log x ^ (Z + 1) := Real.rpow_pos_of_pos (Real.log_pos hx1) _
   exact h619 q a Z κ κ κ hq ha hZ h1 h2 h2 h3 h4 h5 x hx (by rw [le_div_iff₀ hpos]; exact hx2)
 
-/-! ### Lemma 5.13 -/
+/-! ### Lemma D.2 -/
 
-/-- The numerical core of Lemma 5.13: with `x = u P ℓ`, `y = x + x/P`, `ℓ > 2φ`, `P ≥ 1`,
+/-- The numerical core of Lemma D.2: with `x = u P ℓ`, `y = x + x/P`, `ℓ > 2φ`, `P ≥ 1`,
 `ℓ_y ≤ 2ℓ`, the bounds `|π(x) - Li(x)/φ| ≤ x/(4Pℓ²)`, `|π(y) - Li(y)/φ| ≤ y/(4R_y)` with
 `R_y ≥ Pℓ²`, and `Li(y) - Li(x) ≥ (y - x)/ℓ_y` force `π(x) < π(y)`. -/
 theorem gap_numeric {x u y ℓ ℓy P φ Rx Ry Lx Ly πx πy : ℝ} (hu0 : 0 < u)
@@ -160,7 +160,7 @@ theorem gap_numeric {x u y ℓ ℓy P φ Rx Ry Lx Ly πx πy : ℝ} (hu0 : 0 < u
   have e3 : (Ly - Lx) / φ = Ly / φ - Lx / φ := sub_div _ _ _
   linarith
 
-/-- **Lemma 5.13**. Fix an integer `q ≥ 2` and a real `A > 0`. For
+/-- **Lemma D.2**. Fix an integer `q ≥ 2` and a real `A > 0`. For
 every reduced class `a` modulo `q` and all sufficiently large `x`, the interval
 `(x, x + x/(log x)^A]` contains a prime `≡ a (mod q)`; the threshold is uniform in `a`.
 
@@ -334,7 +334,7 @@ theorem eventually_le_log_natCast (c : ℝ) : ∀ᶠ n : ℕ in atTop, c ≤ Rea
 /-! ### Cycle lengths `d_p = 2n + 1 - (p - r)/D` -/
 
 /-- For `Dn + B < p`, `2(p + B) ≤ 3Dn`, `p ≡ r (mod D)` and `|r| + 4D + 10 < B`, the cycle length
-`d_p = 2n + 1 - (p - r)/D` satisfies `n/2 < d_p ≤ n - 4` ((5.21), §5.5). -/
+`d_p = 2n + 1 - (p - r)/D` satisfies `n/2 < d_p ≤ n - 4` ((D.4), Appendix D.1). -/
 theorem cycleLength_bounds {D B n p : ℕ} {r : ℤ} (hD : 0 < D) (hB : |r| + 4 * D + 10 < B)
     (h1 : D * n + B < p) (h2 : 2 * (p + B) ≤ 3 * (D * n)) (h3 : (p : ℤ) ≡ r [ZMOD D]) :
     (n : ℤ) < 2 * (2 * n + 1 - ((p : ℤ) - r) / D) ∧ 2 * n + 1 - ((p : ℤ) - r) / D ≤ n - 4 := by
@@ -355,8 +355,8 @@ theorem cycleLength_bounds {D B n p : ℕ} {r : ℤ} (hD : 0 < D) (hB : |r| + 4 
     have h4 : k ≤ (n : ℤ) + 4 := by omega
     nlinarith [mul_le_mul_of_nonneg_left h4 hD0.le]
 
-/-- A block size `s` dividing `d_p` forces `p ≡ D(2n + 1) + r (mod Ds)` ((5.22),
-§5.5). -/
+/-- A block size `s` dividing `d_p` forces `p ≡ D(2n + 1) + r (mod Ds)` ((D.5),
+Appendix D.1). -/
 theorem forced_class_of_dvd {D n s p : ℕ} {r : ℤ} (hD : 0 < D) (hpr : (p : ℤ) ≡ r [ZMOD D])
     (hs : (s : ℤ) ∣ 2 * n + 1 - ((p : ℤ) - r) / D) :
     (p : ℤ) ≡ D * (2 * n + 1) + r [ZMOD ((D * s : ℕ) : ℤ)] := by
@@ -391,7 +391,7 @@ theorem modEq_and_odd_of_modEq {D n p : ℕ} {r : ℤ} (hD : 0 < D)
   rw [hpr, Int.mul_ediv_cancel_left _ hD0]
   exact ⟨n - j, by ring⟩
 
-/-- For `7Dn < 5p` (the upper subinterval (5.24), §5.5) the cycle length
+/-- For `7Dn < 5p` (the upper subinterval (D.7), Appendix D.1) the cycle length
 satisfies `100 d_p ≤ 61 n` once `n ≥ 100(|r| + 1)`. -/
 theorem cycleLength_le_of_upper {D n p : ℕ} {r : ℤ} (hD : 0 < D) (h : 7 * (D * n) < 5 * p)
     (h3 : (p : ℤ) ≡ r [ZMOD D]) (hn : 100 * (|r| + 1) ≤ n) :
@@ -430,7 +430,7 @@ theorem four_mul_totient_le_totient_mul {D s : ℕ} (hs : 7 ≤ s) :
   have h2 := Nat.totient_super_multiplicative D s
   omega
 
-/-- Two reduced lifts (proof of Theorem 1.6, "Primitivity on the large orbit"): reduction of units
+/-- Two reduced lifts (proof of Theorem D.1, "Primitivity on the large orbit"): reduction of units
 modulo `Ds` onto units modulo `D` is surjective with fibers of size `φ(Ds)/φ(D)`; if this
 is `≥ 2` there is a unit `u` modulo `Ds` with `u ≡ 1 (mod D)` and `u ≢ 1 (mod Ds)`, so that
 every reduced class `a` modulo `Ds` has the distinct reduced lift `a u` over the same class
@@ -487,7 +487,7 @@ theorem err_numeric {X L φ ℓlo hi : ℝ} (hX : 0 < X) (hφ1 : 1 ≤ φ) (hφL
   nlinarith
 
 /-- The count `T` of primes `≡ r (mod D)` in `(Dn + B, 3Dn/2 - B]` satisfies
-`φ(D) T log n ≥ 0.45 Dn`, from its lower bound (5.23) (§5.5). -/
+`φ(D) T log n ≥ 0.45 Dn`, from its lower bound (D.6) (Appendix D.1). -/
 theorem main_lower_numeric {X L T φ y ℓhi ℓlo hi : ℝ} (hX : 0 < X) (hφ1 : 1 ≤ φ)
     (hφL : 100 * φ ≤ L) (hy : 0.49 * X ≤ y) (hℓhi0 : 0 < ℓhi) (hℓhi : ℓhi ≤ 1.01 * L)
     (hℓlo : L ≤ ℓlo) (hhi : hi ≤ 1.5 * X) (hT : y / (φ * ℓhi) - 2 * hi / ℓlo ^ 2 ≤ T) :
@@ -539,7 +539,7 @@ theorem large_upper_numeric {n D L N φ s ℓs : ℝ} (hn : 0 < n) (hD : 0 < D) 
   rw [mul_add] at k2
   nlinarith
 
-/-- **Class avoidance for `2 ≤ s ≤ 6`** (proof of Theorem 1.6, "Primitivity on the large orbit"):
+/-- **Class avoidance for `2 ≤ s ≤ 6`** (proof of Theorem D.1, "Primitivity on the large orbit"):
 if the class `D(2n + 1) + r` forced by `s ∣ d_p` is reduced modulo `Ds`, then the reduced lift
 `(D(2n + 1) + r) u` of `r` (with `u ≡ 1 (mod D)`, `u ≢ 1 (mod Ds)`, from the fiber of size
 `φ(Ds)/φ(D) ≥ 2`) contains an eligible prime, which is not in the forced class. -/
@@ -585,7 +585,7 @@ theorem exists_prime_off_forced_class {D B n s lo hi : ℕ} {r : ℤ} (hD0 : 0 <
     exact (h4.of_mul_right _).trans haD
   exact hane (h4.symm.trans (forced_class_of_dvd hD0 h4' (H p h3 h1 h2 h4')))
 
-/-- **Primitivity, for one `n`** (proof of Theorem 1.6, "Primitivity on the large orbit"). Under
+/-- **Primitivity, for one `n`** (proof of Theorem D.1, "Primitivity on the large orbit"). Under
 explicit largeness conditions on `n`, for every `2 ≤ s < n` some prime `p ≡ r (mod D)` with
 `Dn + B < p`, `2(p + B) ≤ 3Dn` has `s ∤ d_p`. The hypotheses `hlow` and `hlows` are the
 lower bound of the fixed-modulus prime number theorem for the moduli `D` and `Ds`, `s ≤ 6`. -/
@@ -784,9 +784,9 @@ theorem exists_prime_not_dvd_of_bounds (hBT : BrunTitchmarshInequality) {D B n s
         hs0 hLs hℓs hL40 hT
       linarith only [hlarge, hmain, hX]
 
-/-- **Primitivity** (proof of Theorem 1.6). For fixed even `D ≥ 2`, `B` and `r` prime to `D`,
+/-- **Primitivity** (proof of Theorem D.1). For fixed even `D ≥ 2`, `B` and `r` prime to `D`,
 for all large `n` and every `2 ≤ s < n`, some prime `p ≡ r (mod D)` with `Dn + B < p` and
-`2(p + B) ≤ 3Dn` ((5.20), §5.5) has `s ∤ d_p`.
+`2(p + B) ≤ 3Dn` ((D.3), Appendix D.1) has `s ∤ d_p`.
 
 Conditional on [BMOR, Corollary 1.7], [BMOR, Proposition 6.19] and Brun–Titchmarsh [MV,
 Theorem 2], taken as the hypotheses `hBMOR`, `h619`, `hBT`. -/
@@ -840,7 +840,7 @@ theorem upper_lower_numeric {X L T φ y ℓhi ℓlo hi : ℝ} (hX : 0 < X) (hφ1
   linarith
 
 /-- For all large `n` there is a prime `p ≡ c (mod 2D)` with `7Dn/5 < p` and `2(p + B) ≤ 3Dn`
-((5.24), §5.5): the prime number theorem in the fixed class modulo `2D` (lower bound for the
+((D.7), Appendix D.1): the prime number theorem in the fixed class modulo `2D` (lower bound for the
 count of primes in `(7Dn/5, 3Dn/2 - B]`, of length `≈ Dn/10`). -/
 theorem eventually_exists_prime_upper (hBMOR : BMORPrimeCountingBound)
     (h619 : BMORLargeModulusPrimeCounting) {D B : ℕ}
@@ -903,7 +903,7 @@ theorem eventually_exists_prime_upper (hBMOR : BMORPrimeCountingBound)
   omega
 
 /-- For every `A > 0` there are `C` and `N` such that for `n ≥ N` some prime `p ≡ r (mod D)`
-with `Dn + B < p`, `2(p + B) ≤ 3Dn` has `n - d_p ≤ C n/(log n)^A`, by Lemma 5.13 with
+with `Dn + B < p`, `2(p + B) ≤ 3Dn` has `n - d_p ≤ C n/(log n)^A`, by Lemma D.2 with
 `x = Dn + B`. -/
 theorem exists_prime_near (h619 : BMORLargeModulusPrimeCounting) {D B : ℕ} (hD2 : 2 ≤ D)
     {r : ℤ} (hr : Int.gcd r D = 1) (hB : |r| < B) {A : ℝ} (hA : 0 < A) :

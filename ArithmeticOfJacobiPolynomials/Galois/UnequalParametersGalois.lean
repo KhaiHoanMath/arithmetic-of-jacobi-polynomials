@@ -10,11 +10,11 @@ public import ArithmeticOfJacobiPolynomials.MainResults
 Proof of "The rational Galois assertion of Theorem 1.3" (Section 5.5): for distinct
 nonnegative integers `a, b` and all sufficiently large `n`, `Gal(P_n^{(a,b)}/ℚ) = S_n`.
 
-For `a > b ≥ 0` and each parity `δ`, the polynomial `𝒲_δ = A_δ C_δ` of (5.27) is a nonzero
+For `a > b ≥ 0` and each parity `δ`, the polynomial `𝒲_δ = A_δ C_δ` of (5.18) is a nonzero
 integral polynomial (`galoisNumerator_ne_zero`), so it has no zeros `m` beyond an explicit
 point (`exists_forall_galoisNumerator_eval_ne_zero`), and `|𝒲_δ(m)| ≤ C (m+1)^s` gives
 `log |𝒲_δ(m)| < n/10` for all large `m` (`exists_forall_log_abs_galoisNumerator_lt`).
-Hence (5.28) (§5.6) holds for all large `m`, and Proposition 5.17 (through its
+Hence (5.23) (§5.5) holds for all large `m`, and Proposition 5.14 (through its
 prime, `exists_forall_galoisPrime`) applies, together with the irreducibility assertion of
 Theorem 1.3 (`exists_forall_irreducible_jacobiP`). The case `b > a` follows by the reflection
 `P_n^{(a,b)}(x) = (-1)^n P_n^{(b,a)}(-x)` (`galoisGroupIsSymmetric_jacobiP_comm`).
@@ -25,8 +25,8 @@ Main results:
 (`UnequalIntegralParametersStatement`).
 
 Conditional on the cited literature used by Theorem 3.1 (`HansonLcmBound`,
-`JacobiSimpleRealZeros`), by Lemma 5.16 (`JordanPrimeCycleTheorem`,
-`EisensteinPrimeTotallyRamified`, `JacobiDiscriminantFormula`) and by Proposition 5.17
+`JacobiSimpleRealZeros`), by Lemma 5.13 (`JordanPrimeCycleTheorem`,
+`EisensteinPrimeTotallyRamified`, `JacobiDiscriminantFormula`) and by Proposition 5.14
 (`DusartThetaBound`).
 -/
 
@@ -47,7 +47,7 @@ theorem centralA_ne_zero_of_lt {a b δ : ℕ} (hab : b < a) (hδ : δ ≤ 1) : c
     rw [h, eval_zero] at this
     exact lt_irrefl _ this
 
-/-- `C_δ` of (5.27) is a nonzero polynomial. -/
+/-- `C_δ` of (5.18) is a nonzero polynomial. -/
 theorem oppositeNumerator_ne_zero {a b δ : ℕ} (hab : b < a) (hδ : δ ≤ 1) :
     oppositeNumerator a b δ ≠ 0 := by
   intro h
@@ -62,7 +62,7 @@ theorem oppositeNumerator_ne_zero {a b δ : ℕ} (hab : b < a) (hδ : δ ≤ 1) 
     (Polynomial.map_injective (Int.castRingHom ℚ) (RingHom.injective_int _)
       (by rw [h2, Polynomial.map_zero]))
 
-/-- `𝒲_δ = A_δ C_δ` is a nonzero polynomial (after (5.27)). -/
+/-- `𝒲_δ = A_δ C_δ` is a nonzero polynomial (after (5.18)). -/
 theorem galoisNumerator_ne_zero {a b δ : ℕ} (hab : b < a) (hδ : δ ≤ 1) :
     galoisNumerator a b δ ≠ 0 := by
   rw [galoisNumerator_eq]
@@ -93,10 +93,10 @@ theorem exists_forall_log_abs_galoisNumerator_lt (a b δ : ℕ) :
   have hδ0 : (0 : ℝ) ≤ δ := Nat.cast_nonneg δ
   linarith
 
-/-- **The prime of Proposition 5.17 for all large `n`** (proof of the rational Galois assertion
+/-- **The prime of Proposition 5.14 for all large `n`** (proof of the rational Galois assertion
 of Theorem 1.3). For `a > b ≥ 0` there is `N` such that for every `n = 2m + δ ≥ N`
 (`δ ∈ {0,1}`): `m ≥ 2s + 10`, `P_n^{(a,b)}` is irreducible, and some prime `p` satisfies
-(5.29) (§5.6): `3n/4 < p ≤ 7n/8` and `p ∤ 𝒲_δ(m)`. Conditional on the inputs of
+(5.19) (§5.5): `3n/4 < p ≤ 7n/8` and `p ∤ 𝒲_δ(m)`. Conditional on the inputs of
 Theorem 3.1 and [Dusart10, Theorem 5.2]. -/
 theorem exists_forall_galoisPrime (hH : HansonLcmBound)
     (hZ : JacobiSimpleRealZeros) (hDusart : DusartThetaBound) {a b : ℕ} (hab : b < a) :
@@ -152,7 +152,7 @@ theorem exists_forall_galoisGroupIsSymmetric_jacobiP_of_lt (hH : HansonLcmBound)
 
 /-- **Theorem 1.3, the rational Galois assertion.** For distinct nonnegative integers `a, b`
 there is `N` such that `Gal(P_n^{(a,b)}/ℚ) = S_n` for every `n ≥ N`. Conditional on the inputs
-of Theorem 3.1 (`hH`, `hZ`), Lemma 5.16 (`hJordan`, `hEis`, `hdisc`) and Proposition 5.17
+of Theorem 3.1 (`hH`, `hZ`), Lemma 5.13 (`hJordan`, `hEis`, `hdisc`) and Proposition 5.14
 (`hDusart`). -/
 theorem exists_forall_galoisGroupIsSymmetric_jacobiP (hH : HansonLcmBound)
      (hZ : JacobiSimpleRealZeros) (hJordan : JordanPrimeCycleTheorem)

@@ -90,7 +90,7 @@ and `P'_{2m+2}/x` are irreducible over `ℚ`. -/
     Irreducible (derivative (legendreP (2 * m + 1))) ∧
     Irreducible (derivative (legendreP (2 * m + 2)) /ₘ X)
 
-/-- The denominator hypotheses of Theorem 1.6 on rational parameters `α = a/u`, `β = b/v` in
+/-- The denominator hypotheses of Theorem D.1 on rational parameters `α = a/u`, `β = b/v` in
 lowest terms: the reduced denominator `D` of `α + β` is even, `D ≥ max{u, v}`, and neither
 parameter is a negative integer. -/
 @[expose] def JacobiDenominatorCondition (α β : ℚ) : Prop :=
@@ -102,7 +102,7 @@ parameter is a negative integer. -/
 @[expose] def IsDominantFactor (f h : ℚ[X]) : Prop :=
   h.Monic ∧ Irreducible h ∧ h ∣ f ∧ f.natDegree < 2 * h.natDegree
 
-/-- **Theorem 1.6 (fixed rational parameters).** Under the denominator condition, for all
+/-- **Theorem D.1 (fixed rational parameters).** Under the denominator condition, for all
 sufficiently large `n`, `f_n = P_n^{(α,β)}` has a unique dominant factor `h_n` (monic,
 irreducible, of degree `M_n > n/2`); writing `f_n = κ_n h_n g_n` with `g_n` monic:
 
@@ -144,7 +144,7 @@ noncomputable def reducedGegenbauerSquare (m r δ : ℕ) : ℚ[X] :=
 theorem reducedGegenbauerSquare_eq (m r δ : ℕ) :
     reducedGegenbauerSquare m r δ = contract 2 (reducedGegenbauer m r δ) := (rfl)
 
-/-- **Corollary 1.7.** Fix `r ≥ 0` and a number field `E`. For all sufficiently large `m` and
+/-- **Corollary 1.6.** Fix `r ≥ 0` and a number field `E`. For all sufficiently large `m` and
 both `δ ∈ {0,1}`, `F_{m,r,δ}` and `Q_{m,r,δ}` are irreducible over `E` with
 `Gal(F_{m,r,δ}/E) = W_m` and `Gal(Q_{m,r,δ}/E) = S_m`, and their splitting fields over `ℚ`
 are linearly disjoint from `E`. -/

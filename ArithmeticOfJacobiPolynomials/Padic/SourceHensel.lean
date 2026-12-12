@@ -5,10 +5,10 @@ public import StacksFrontier.RingTheory.Henselian.Characterizations
 public import Mathlib
 
 /-!
-# The Hensel factorization and the Eisenstein factor over `ℤ_[p]` (Lemmas 5.1 and 5.16)
+# The Hensel factorization and the Eisenstein factor over `ℤ_[p]` (Lemmas 5.1 and 5.13)
 
 Both Lemma 5.1 (the reciprocal polynomial `R = Y^N f(1/Y)/a₀`, reduction `Y^d B̄`) and the wild
-step of Lemma 5.16 (the monic normalization of `f`, reduction `x^p Ḡ`) use the same source step:
+step of Lemma 5.13 (the monic normalization of `f`, reduction `x^p Ḡ`) use the same source step:
 "Hensel factorization gives `R = A B` with `A, B` monic, `deg A = d`, `A ≡ Y^d (mod p)`; since
 `B(0)` is a unit and `v_p(R(0)) = 1`, the polynomial `A` is Eisenstein."
 
@@ -50,7 +50,7 @@ theorem residue_eq_zero_iff_dvd (a : ℤ_[p]) : residue ℤ_[p] a = 0 ↔ (p : �
   rw [residue_eq_zero_iff, PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton]
 
 /-- **The monic Eisenstein factor of degree `d`** (source step of Lemma 5.1 with `d < p`, and of
-Lemma 5.16 with `d = p`: "Hensel factorization gives `R = A B` with `A, B` monic, `deg A = d` and
+Lemma 5.13 with `d = p`: "Hensel factorization gives `R = A B` with `A, B` monic, `deg A = d` and
 `A ≡ Y^d (mod p)`; since `B(0)` is a unit and `v_p(R(0)) = 1`, the polynomial `A` is Eisenstein").
 Let `g ∈ ℤ_[p][X]` be monic with `p ∣ g_i` for `i < d`, `p ∥ g_0` and `g_d` a unit (so that the
 reduction is `X^d · h̄` with `h̄(0) ≠ 0`). Then `g = A B` with `A` monic of degree `d`,
@@ -153,7 +153,7 @@ theorem exists_monic_eisenstein_factor_of_pow {g : ℤ_[p][X]} {d : ℕ} (hg : g
       exact h2
 
 /-- **The monic Eisenstein factor of degree `p`** (the case `d = p` of
-`exists_monic_eisenstein_factor_of_pow`, used for the wild cycle of Lemma 5.16). -/
+`exists_monic_eisenstein_factor_of_pow`, used for the wild cycle of Lemma 5.13). -/
 theorem exists_monic_eisenstein_factor {g : ℤ_[p][X]} (hg : g.Monic)
     (hlow : ∀ i < p, (p : ℤ_[p]) ∣ g.coeff i) (h0 : ¬ (p : ℤ_[p]) ^ 2 ∣ g.coeff 0)
     (hpp : IsUnit (g.coeff p)) :

@@ -210,7 +210,7 @@ theorem eval_neg_one_map_jacobiNum {p : ℕ} [Fact p.Prime] (a b n : ℕ) :
     simp [zero_pow (show n - k ≠ 0 by omega)]
   · intro h; simp at h
 
-/-- The Jacobi differential equation (5.6) for `P_n^{(a,b)}` transfers to the integral
+/-- The Jacobi differential equation (5.3) for `P_n^{(a,b)}` transfers to the integral
 numerator `jacobiNum a b n`. -/
 theorem jacobiNum_ode {a b n : ℕ}
     (hode : (1 - X ^ 2) * derivative (derivative (jacobiP a b n)) +
@@ -277,7 +277,7 @@ theorem natCast_choose_ne_zero {N k : ℕ} (hN : N < p) (hk : k ≤ N) :
 `j + s < p` and `(P_n^{(a,b)} mod p) = x^{εp} (P_j^{(a,b)} mod p)`; every nonzero root of this
 reduction in the algebraic closure of `𝔽_p` is simple, and its values at `1` and `-1` are nonzero.
 
-The Jacobi differential equation (5.6)/(3.13) `hode` is a hypothesis, to be discharged by
+The Jacobi differential equation (5.3)/(3.13) `hode` is a hypothesis, to be discharged by
 `ArithmeticOfJacobiPolynomials.Jacobi.DifferentialEquation`. -/
 theorem jacobiP_reduction {a b m δ : ℕ} (_hab : b < a) (_hδ : δ ≤ 1)
     (_hm : 2 * (a + b) + 10 ≤ m) (hp2 : p ≠ 2) (_hpM : m + (a + b) + 2 < p)
@@ -468,7 +468,7 @@ Let `a > b ≥ 0`, `s = a+b`, `n = 2m+δ`, `m ≥ 2s+10`, and let `κ P_n^{(a,b)
 factorization into primitive integral factors. For an odd prime `p > M = m+s+2` with
 `p ∤ T A_δ(m)`, `T = ∏_{i=1}^{s}(n+i)`: `v_p(Res(F,G)) = 0`.
 
-The Jacobi differential equation (5.6) `hode` is a hypothesis (as in `jacobiP_reduction`). -/
+The Jacobi differential equation (5.3) `hode` is a hypothesis (as in `jacobiP_reduction`). -/
 theorem asymmetric_prime_support {a b m δ : ℕ} (hab : b < a) (hδ : δ ≤ 1)
     (hm : 2 * (a + b) + 10 ≤ m)
     (hode : ∀ k : ℕ, (1 - X ^ 2) * derivative (derivative (jacobiP a b k)) +

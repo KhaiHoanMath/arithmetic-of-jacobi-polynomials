@@ -107,7 +107,7 @@ theorem RealizedCitations.exists_realized_jacobiP (R : RealizedCitations) (hH : 
   obtain ⟨N, hN⟩ := exists_zarhinHypotheses_jacobiP hH hZ hJordan hEis hdisc hDusart hab
   exact ⟨N, fun d hd => R.realized (hN d hd)⟩
 
-/-- **Dominant factors of Theorem 1.6** (§6.5): under the denominator condition there is
+/-- **Dominant factors of Theorem D.1** (§6.5): under the denominator condition there is
 `N` such that for every `n ≥ N` every dominant factor `h` of `P_n^{(α,β)}` has degree at
 least nine and a Jacobian setting of `h` realizes Corollary 6.6. -/
 theorem RealizedCitations.exists_realized_dominant_jacobiP (R : RealizedCitations)
@@ -122,7 +122,7 @@ theorem RealizedCitations.exists_realized_dominant_jacobiP (R : RealizedCitation
 
 /-- **Derivative families** (§6.5): for fixed `r` there is `N` such that for every
 `m ≥ max 9 N` and `δ ≤ 1` a Jacobian setting of `Q_{m,r,δ}` realizes Corollary 6.6
-(Corollary 1.7 with `E = ℚ`). -/
+(Corollary 1.6 with `E = ℚ`). -/
 theorem RealizedCitations.exists_realized_reducedGegenbauerSquare (R : RealizedCitations)
     (hQ : GegenbauerQuadraticTransformation) (hH : HansonLcmBound) (hZ : JacobiSimpleRealZeros)
     (hBMOR : BMORPrimeCountingBound) (h619 : BMORLargeModulusPrimeCounting)

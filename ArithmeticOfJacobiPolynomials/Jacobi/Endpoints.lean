@@ -10,7 +10,7 @@ public import Mathlib.Tactic.ComputeDegree
 /-!
 # Endpoint values, degree and leading coefficient of Jacobi polynomials
 
-Eq. (5.5) of the manuscript (§5.1):
+Eq. (5.2) of the manuscript (§5.1):
 `P_n^{(α,β)}(1) = binom(n+α, n)` and `P_n^{(α,β)}(-1) = (-1)^n binom(n+β, n)`.
 We also record `deg P_n^{(α,β)} ≤ n`, the coefficient of `X^n`, namely
 `2^{-n} binom(2n+α+β, n)`, and hence `deg P_n^{(α,β)} = n` when this binomial is nonzero.
@@ -22,7 +22,7 @@ namespace ArithmeticOfJacobiPolynomials
 
 open Polynomial Finset
 
-/-- The endpoint value `P_n^{(α,β)}(1) = binom(n+α, n)` of (5.5). -/
+/-- The endpoint value `P_n^{(α,β)}(1) = binom(n+α, n)` of (5.2). -/
 theorem jacobiP_eval_one (α β : ℚ) (n : ℕ) :
     (jacobiP α β n).eval 1 = Ring.choose ((n : ℚ) + α) n := by
   have h1 : (jacobiP α β n).eval 1 = ((jacobiP α β n).comp (2 * X + 1)).coeff 0 := by
@@ -30,7 +30,7 @@ theorem jacobiP_eval_one (α β : ℚ) (n : ℕ) :
   rw [h1, jacobiP_comp_two_mul_X_add_one, finsetSum_coeff]
   simp
 
-/-- The endpoint value `P_n^{(α,β)}(-1) = (-1)^n binom(n+β, n)` of (5.5). -/
+/-- The endpoint value `P_n^{(α,β)}(-1) = (-1)^n binom(n+β, n)` of (5.2). -/
 theorem jacobiP_eval_neg_one (α β : ℚ) (n : ℕ) :
     (jacobiP α β n).eval (-1) = (-1) ^ n * Ring.choose ((n : ℚ) + β) n := by
   have h := congrArg (eval 1) (jacobiP_comp_neg_X β α n)

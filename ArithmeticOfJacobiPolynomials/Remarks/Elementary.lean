@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 * `symmetricRatio_le_one`: the factorial ratio `A = (n+r)!²/(n!(n+2r)!)` of (3.12) satisfies
   `A ≤ 1` (remark after (3.12)).
-* `sqrt_half_le_totient`: `φ(q) ≥ √(q/2)` for `q ≥ 1` (used in the proof of Theorem 1.6, choice
+* `sqrt_half_le_totient`: `φ(q) ≥ √(q/2)` for `q ≥ 1` (used in the proof of Theorem D.1, choice
   of `s_0`).
 -/
 

@@ -276,7 +276,7 @@ theorem exists_isCycle_galPerm_scale_of_eq {g : F[X]} (ha : a ≠ 0) (hb : b ≠
 /-! ### Application to Jacobi polynomials -/
 
 /-- A single `d`-cycle in the Galois group of `K_n` gives one in that of `P_n^{(a/u,β)}`
-(`K_n = u^n n! P_n^{(α,β)}(1 + (2D/u) X)`, (5.8)). -/
+(`K_n = u^n n! P_n^{(α,β)}(1 + (2D/u) X)`, (5.5)). -/
 theorem exists_isCycle_galPerm_jacobiP_of_integralJacobi (a u D r : ℤ) (β : ℚ) (n : ℕ)
     (hu : u ≠ 0) (hD : D ≠ 0) (hr : (r : ℚ) = D * ((a : ℚ) / u + β)) {d : ℕ}
     (τ : ((integralJacobi a u D r n).map (Int.castRingHom ℚ)).Gal)

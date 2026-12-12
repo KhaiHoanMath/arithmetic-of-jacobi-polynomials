@@ -8,16 +8,16 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.NumberTheory.Padics.PadicVal.Defs
 
 /-!
-# An odd discriminant valuation gives an odd permutation (end of the proof of Lemma 5.16)
+# An odd discriminant valuation gives an odd permutation (end of the proof of Lemma 5.13)
 
 If every element of `Gal(f/F)` acts on the roots of `f` by an even permutation, the Vandermonde
 product `δ = ∏_{i<j} (x_j - x_i)` of an enumeration of the roots is fixed by the Galois group,
 hence lies in `F` (`exists_eq_vandermonde_of_forall_sign_eq_one`). By the Jacobi discriminant
-formula (5.31) the discriminant `lc^{2n-2} δ²` of `P_n^{(a,b)}` is `jacobiDiscriminant a b n`, so
+formula (5.22) the discriminant `lc^{2n-2} δ²` of `P_n^{(a,b)}` is `jacobiDiscriminant a b n`, so
 its `p`-adic valuation is even; hence an odd valuation forces an odd permutation in the Galois
 group (`exists_sign_galPerm_eq_neg_one`).
 
-`padicValRat_jacobiDiscriminant` computes the valuation for the primes of Lemma 5.16:
+`padicValRat_jacobiDiscriminant` computes the valuation for the primes of Lemma 5.13:
 the multiples of `p` among the bases `h`, `h + a`, `h + b`, `n + h + a + b` occur exactly at
 `h = p`, `p - a`, `p - b`, `2p - n - a - b`, and
 `v_p = (p - 2n + 2) + (p - a - 1) + (p - b - 1) + (2n + a + b - 2p) = p`.
@@ -77,7 +77,7 @@ end Vandermonde
 
 open Classical in
 /-- **An odd discriminant valuation gives an odd permutation.** Conditional on the Jacobi
-discriminant formula (5.31) ([Szego, Theorem 6.71], [DLMF, (18.16.19)]), taken as the
+discriminant formula (5.22) ([Szego, Theorem 6.71], [DLMF, (18.16.19)]), taken as the
 hypothesis `hdisc`: if `P_n^{(a,b)}` is separable of degree `n` and `v_p` of its discriminant is
 odd, then `Gal(P_n^{(a,b)}/ℚ)` contains an odd permutation of the roots. -/
 theorem exists_sign_galPerm_eq_neg_one (hdisc : JacobiDiscriminantFormula) (a b n : ℕ)
@@ -205,7 +205,7 @@ theorem padicValRat_natCast_of_lt_three_mul (hp3 : 3 ≤ p) {N : ℕ} (hN1 : p <
     interval_cases k
     omega
 
-/-- `v_p` of one factor of (5.31). -/
+/-- `v_p` of one factor of (5.22). -/
 theorem padicValRat_discriminant_factor {A B C D : ℕ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
     (hD : 0 < D) (i : ℤ) (j k l : ℕ) :
     padicValRat p ((A : ℚ) ^ i * (B : ℚ) ^ j * (C : ℚ) ^ k * (D : ℚ) ^ l) =
@@ -228,7 +228,7 @@ theorem sum_mul_ite_eq_of_iff {s : Finset ℕ} {c : ℕ} (g : ℕ → ℤ) (P : 
       rw [ite_eq_right (fun hP' => hne ((hP h hh).mp hP')), mul_zero])
     (fun hc' => absurd hc hc'), ite_eq_left ((hP c hc).mpr rfl), mul_one]
 
-/-- **The discriminant valuation in Lemma 5.16.** For a prime `p ≥ 3` with `p ≤ n`,
+/-- **The discriminant valuation in Lemma 5.13.** For a prime `p ≥ 3` with `p ≤ n`,
 `n + a + b < 2p` and `2n + a + b < 3p`, `v_p(jacobiDiscriminant a b n) = p`. -/
 theorem padicValRat_jacobiDiscriminant {a b n : ℕ} (hp3 : 3 ≤ p) (hpn : p ≤ n)
     (h2 : n + a + b < 2 * p) (h3 : 2 * n + a + b < 3 * p) :

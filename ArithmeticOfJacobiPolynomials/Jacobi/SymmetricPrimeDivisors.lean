@@ -304,7 +304,7 @@ Theorem 3.4). Let `n = 2m + δ` with `δ ∈ {0,1}`, `m ≥ max{2r, 4}`,
 `f = P_{n+r}^{(r)}` and `h = f / x^δ`. For every factorization `κ h = F G` into primitive
 integral factors and every prime `p > m`, `p ∤ Res(F, G)`.
 
-The Legendre differential equation `hode` (the case `α = β = 0` of (5.6)) and the coefficient
+The Legendre differential equation `hode` (the case `α = β = 0` of (5.3)) and the coefficient
 formula `hcoeff` (3.16) are hypotheses, to be discharged by
 `ArithmeticOfJacobiPolynomials.Jacobi`'s ODE and
 Gegenbauer files. The endpoint value (3.19) is proved here

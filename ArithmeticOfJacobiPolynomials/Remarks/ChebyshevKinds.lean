@@ -10,9 +10,9 @@ public import Mathlib.NumberTheory.Cyclotomic.Basic
 /-!
 # The four Chebyshev specializations have zeros in cyclotomic fields
 
-The manuscript (after Theorem 1.6, and in the discussion of the denominator hypotheses) says that
-the denominator hypotheses exclude "the Chebyshev specializations, whose roots lie in cyclotomic
-fields and whose Galois groups are abelian". The four Chebyshev families are the Jacobi
+The manuscript discusses the Chebyshev specialization in §1.2 and explains after Corollary D.3
+that the denominator hypotheses exclude the Chebyshev families, whose roots lie in cyclotomic
+fields. This file also proves their Galois groups are abelian. The four families are the Jacobi
 polynomials `P_n^{(α,β)}` with `α, β ∈ {±1/2}` ([DLMF, §18.7]). The first kind
 `(-1/2,-1/2)` is in `ArithmeticOfJacobiPolynomials.Remarks.Chebyshev`; this file treats the other
 three, so that the clause holds for all four.

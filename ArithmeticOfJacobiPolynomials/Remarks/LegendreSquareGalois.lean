@@ -8,7 +8,7 @@ public import ArithmeticOfJacobiPolynomials.Galois.GaloisBridge
 /-!
 # The quotient polynomials `Q_{m,0,δ}` in every degree
 
-After Corollary 1.7 the manuscript notes that for `r = 0` and `E = ℚ` Theorem 1.2 gives every
+After Corollary 1.6 the manuscript notes that for `r = 0` and `E = ℚ` Theorem 1.2 gives every
 degree. For the polynomial `Q_{m,0,δ}` with `F_{m,0,δ}(x) = Q_{m,0,δ}(x²)` this means
 `Gal(Q_{m,0,δ}/ℚ) = S_m` for every `m ≥ 1` (`galoisGroupIsSymmetric_reducedGegenbauerSquare_zero`):
 `Q_{m,0,δ}(T)` is a nonzero multiple of `J_m^ε(-T)` (5.14), `J_m^ε` is irreducible by Deng's
@@ -37,7 +37,7 @@ theorem reducedGegenbauerSquare_zero_eq (m δ : ℕ) (hδ : δ ≤ 1) :
     rw [e, hJL, ← mul_assoc, ← C_mul, inv_mul_cancel₀ hk, C_1, one_mul]
   rw [reducedGegenbauerSquare_eq, reducedGegenbauer_zero_eq, hL, contract_expand 2 two_ne_zero]
 
-/-- **`Gal(Q_{m,0,δ}/ℚ) = S_m` in every degree** (remark after Corollary 1.7). Conditional on the
+/-- **`Gal(Q_{m,0,δ}/ℚ) = S_m` in every degree** (remark after Corollary 1.6). Conditional on the
 cited inputs of Theorem 1.2. -/
 theorem galoisGroupIsSymmetric_reducedGegenbauerSquare_zero (hDeng : DengLegendreIrreducibility)
     (hBMOR : BMORPrimeCountingBound) (hBT : BrunTitchmarshInequality)

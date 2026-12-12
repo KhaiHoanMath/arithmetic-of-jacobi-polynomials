@@ -17,8 +17,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Prose claims of the manuscript outside the theorem environments
 
-* **Rolle interlacing of the critical points of `P_ℓ`** (§1.2: "Rolle's theorem places
-  these critical points between consecutive zeros"). For a real polynomial
+* **Rolle interlacing of the critical points of `P_ℓ`**, a supporting detail for the
+  critical-point discussion in §1.2. For a real polynomial
   `c ∏_{s ∈ S} (X - s)` with distinct real roots, every critical point lies strictly between
   two consecutive roots, and between two consecutive roots there is exactly one critical point
   (`prod_X_sub_C_criticalPoints_interlace`, using Rolle and the strict decrease of
@@ -198,7 +198,8 @@ theorem legendreP_map_eq_prod (hZ : JacobiSimpleRealZeros) (ℓ : ℕ) :
   rw [Finset.prod_eq_multiset_prod]
   exact (C_leadingCoeff_mul_prod_multiset_X_sub_C (hcard.trans hdeg.symm)).symm
 
-/-- **Rolle interlacing for `P_ℓ`** (§1.2). For `ℓ ≥ 1`, every real critical point of
+/-- **Rolle interlacing for `P_ℓ`** (supporting the discussion in §1.2). For `ℓ ≥ 1`,
+every real critical point of
 the Legendre polynomial `P_ℓ` lies strictly between two consecutive zeros of `P_ℓ`, and between
 two consecutive zeros there is exactly one critical point. Conditional on
 `JacobiSimpleRealZeros` ([DLMF, §18.2(vi)]). -/

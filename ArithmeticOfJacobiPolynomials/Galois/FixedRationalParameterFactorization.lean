@@ -5,7 +5,7 @@ public import ArithmeticOfJacobiPolynomials.Galois.FixedRationalParametersFixedF
 public import ArithmeticOfJacobiPolynomials.MainResults
 
 /-!
-# Theorem 1.6 (fixed rational parameters)
+# Theorem D.1 (fixed rational parameters)
 
 `ArithmeticOfJacobiPolynomials.fixedRationalParametersStatement` proves
 `FixedRationalParametersStatement` from
@@ -18,7 +18,7 @@ public section
 
 namespace ArithmeticOfJacobiPolynomials
 
-/-- **Theorem 1.6.** -/
+/-- **Theorem D.1.** -/
 theorem fixedRationalParametersStatement (hBMOR : BMORPrimeCountingBound)
     (h619 : BMORLargeModulusPrimeCounting) (hBT : BrunTitchmarshInequality)
     (hJones : JonesCycleTheorem) : FixedRationalParametersStatement :=

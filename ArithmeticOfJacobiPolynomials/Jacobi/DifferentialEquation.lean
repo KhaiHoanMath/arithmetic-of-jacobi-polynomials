@@ -8,9 +8,9 @@ public import Mathlib.Tactic.LinearCombination
 /-!
 # The Jacobi differential equation
 
-Eq. (5.6) of the manuscript (§5.1, [DLMF, Table 18.8.1]):
+Eq. (5.3) of the manuscript (§5.1, [DLMF, Table 18.8.1]):
 `(1 - X^2) y'' + [β - α - (α + β + 2) X] y' + n (n + α + β + 1) y = 0` for
-`y = P_n^{(α,β)}`, as a polynomial identity. We prove it from the endpoint expansion (5.4)
+`y = P_n^{(α,β)}`, as a polynomial identity. We prove it from the endpoint expansion (5.1)
 by coefficient comparison: in the variable `t` with `x = 2t + 1` it reads
 `t(t+1) z'' + [(α + 1) + (α + β + 2) t] z' = n (n + α + β + 1) z`.
 -/
@@ -100,7 +100,7 @@ theorem jacobiP_shift_ode (α β : ℚ) (n : ℕ) :
   rw [← hz] at hr
   linear_combination hr
 
-/-- **The Jacobi differential equation (5.6)**:
+/-- **The Jacobi differential equation (5.3)**:
 `(1 - X^2) y'' + [β - α - (α + β + 2) X] y' + n (n + α + β + 1) y = 0` for
 `y = P_n^{(α,β)}`. -/
 theorem jacobiP_ode (α β : ℚ) (n : ℕ) :

@@ -12,23 +12,23 @@ public import ArithmeticOfJacobiPolynomials.External
 public import ArithmeticOfJacobiPolynomials.Jacobi.UnequalIrreducibility
 
 /-!
-# Unequal integral parameters: Lemma 5.16 and Proposition 5.17 (Section 5.5)
+# Unequal integral parameters: Lemma 5.13 and Proposition 5.14 (Section 5.5)
 
 Notation of Section 3 (§3.1): `a > b ≥ 0`, `s = a + b`, `n = 2m + δ`, `δ ∈ {0,1}`,
 `K_δ = centralK a b δ`, `A_δ = centralA a b δ`.
 
-* (5.27) §5.6: `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)` is the integral
+* (5.18) §5.5: `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)` is the integral
   polynomial `oppositeNumerator a b δ` (`oppositeNumerator_map`), and
   `𝒲_δ = A_δ C_δ = galoisNumerator a b δ` has degree `≤ s` (`natDegree_galoisNumerator_le`).
-* **Lemma 5.16** (`galoisGroupIsSymmetric_jacobiP_of_prime`): if
+* **Lemma 5.13** (`galoisGroupIsSymmetric_jacobiP_of_prime`): if
   `m ≥ 2s + 10`, `P_n^{(a,b)}` is irreducible and a prime `p` satisfies `3n/4 < p ≤ 7n/8` and
   `p ∤ 𝒲_δ(m)`, then `Gal(P_n^{(a,b)}/ℚ) = S_n`. Conditional on Jordan's theorem
   [Jones, Theorem 1.1] (`JordanPrimeCycleTheorem`: a primitive group containing a cycle of
   prime length with at least three fixed points, here a `p`-cycle with `p ≤ n - 3`, contains `A_n`),
   on [Milne, ANT v3.08, Proposition 3.53] (`EisensteinPrimeTotallyRamified`: a root of an
   Eisenstein polynomial generates an extension in which the prime is totally ramified, used for
-  the wild `p`-cycle) and on the Jacobi discriminant formula (5.31) (`JacobiDiscriminantFormula`).
-* **Proposition 5.17** (`galoisGroupIsSymmetric_jacobiP_explicit`): if
+  the wild `p`-cycle) and on the Jacobi discriminant formula (5.22) (`JacobiDiscriminantFormula`).
+* **Proposition 5.14** (`galoisGroupIsSymmetric_jacobiP_explicit`): if
   moreover `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and `log |𝒲_δ(m)| < n/10`, such a prime exists
   (by [Dusart10, Theorem 5.2], `DusartThetaBound`), so `Gal(P_n^{(a,b)}/ℚ) = S_n`. The
   proposition assumes the hypotheses of Theorem 3.1, whose conclusion is
@@ -47,10 +47,10 @@ namespace ArithmeticOfJacobiPolynomials
 
 open Polynomial
 
-/-! ### The numerators (5.27) -/
+/-! ### The numerators (5.18) -/
 
-/-- The opposite central numerator `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)` of (5.27)
-(§5.6), written as the integral polynomial
+/-- The opposite central numerator `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)` of (5.18)
+(§5.5), written as the integral polynomial
 `∑_{i ≤ K_{1-δ}} [z^i]A_{1-δ} · 2^{K_{1-δ} - i} (2z + 2δ - 1)^i`
 (see `oppositeNumerator_map` for the defining identity). -/
 noncomputable def oppositeNumerator (a b δ : ℕ) : ℤ[X] :=
@@ -63,7 +63,7 @@ theorem oppositeNumerator_eq (a b δ : ℕ) : oppositeNumerator a b δ =
       C ((centralA a b (1 - δ)).coeff i * 2 ^ (centralK a b (1 - δ) - i)) *
         (C 2 * polyX + C (2 * (δ : ℤ) - 1)) ^ i := (rfl)
 
-/-- `𝒲_δ(z) = A_δ(z) C_δ(z)` of (5.27) (§5.6). -/
+/-- `𝒲_δ(z) = A_δ(z) C_δ(z)` of (5.18) (§5.5). -/
 noncomputable def galoisNumerator (a b δ : ℕ) : ℤ[X] :=
   centralA a b δ * oppositeNumerator a b δ
 
@@ -123,7 +123,7 @@ theorem centralK_add_centralK (a b δ : ℕ) (hab : b < a) (hδ : δ ≤ 1) :
 end UnequalParameters
 
 open UnequalParameters in
-/-- **(5.27)** (§5.6): `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)`. -/
+/-- **(5.18)** (§5.5): `C_δ(z) = 2^{K_{1-δ}} A_{1-δ}(z + δ - 1/2)`. -/
 theorem oppositeNumerator_map (a b δ : ℕ) :
     (oppositeNumerator a b δ).map (Int.castRingHom ℚ) =
       C ((2 : ℚ) ^ centralK a b (1 - δ)) *
@@ -154,7 +154,7 @@ theorem oppositeNumerator_map (a b δ : ℕ) :
   rw [← h2]
   ring
 
-/-- `deg 𝒲_δ ≤ s` (after (5.27)). -/
+/-- `deg 𝒲_δ ≤ s` (after (5.18)). -/
 theorem natDegree_galoisNumerator_le (a b δ : ℕ) (hab : b < a) (hδ : δ ≤ 1) :
     (galoisNumerator a b δ).natDegree ≤ a + b := by
   rw [galoisNumerator_eq, ← UnequalParameters.centralK_add_centralK a b δ hab hδ]
@@ -259,10 +259,10 @@ end Valuation
 
 end UnequalParameters
 
-/-! ### Lemma 5.16 -/
+/-! ### Lemma 5.13 -/
 
 open UnequalParameters Classical in
-/-- **Lemma 5.16**. Let `a > b ≥ 0`, `s = a + b`, `n = 2m + δ` with
+/-- **Lemma 5.13**. Let `a > b ≥ 0`, `s = a + b`, `n = 2m + δ` with
 `δ ∈ {0,1}` and `m ≥ 2s + 10`, and suppose `P_n^{(a,b)}` is irreducible over `ℚ`. If a prime `p`
 satisfies `3n/4 < p ≤ 7n/8` and `p ∤ 𝒲_δ(m)`, then `Gal(P_n^{(a,b)}/ℚ) = S_n`.
 
@@ -271,7 +271,7 @@ cycle of prime length with at least three fixed points, here a `p`-cycle with `p
 `A_n`), as in the source, on the fact that a root of an Eisenstein polynomial over `ℤ_[p]` generates
 a totally ramified extension of `ℚ_[p]` of the degree of the polynomial (`hEis`, used for the wild
 `p`-cycle by the source's Hensel/Eisenstein argument), and on the Jacobi discriminant formula
-(5.31) ([Szego, Theorem 6.71], [DLMF, (18.16.19)]; `hdisc`). -/
+(5.22) ([Szego, Theorem 6.71], [DLMF, (18.16.19)]; `hdisc`). -/
 theorem galoisGroupIsSymmetric_jacobiP_of_prime (hJordan : JordanPrimeCycleTheorem)
     (hEis : EisensteinPrimeTotallyRamified) (hdisc : JacobiDiscriminantFormula) {a b m δ : ℕ}
     (hab : b < a) (hδ : δ ≤ 1) (hm : 2 * (a + b) + 10 ≤ m)
@@ -434,9 +434,9 @@ theorem galoisGroupIsSymmetric_jacobiP_of_prime (hJordan : JordanPrimeCycleTheor
     simpa using (galPerm (jacobiP a b (2 * m + δ))).range.mul_mem hπτ hτG
 
 open UnequalParameters in
-/-- The discriminant valuation of Lemma 5.16, recorded for the fixed-field assertion of
-Theorem 1.3: under the prime conditions of Lemma 5.16, `v_p(jacobiDiscriminant a b n) = p`
-(`jacobiDiscriminant a b n` is the discriminant of `P_n^{(a,b)}` by (5.31)). -/
+/-- The discriminant valuation of Lemma 5.13, recorded for the fixed-field assertion of
+Theorem 1.3: under the prime conditions of Lemma 5.13, `v_p(jacobiDiscriminant a b n) = p`
+(`jacobiDiscriminant a b n` is the discriminant of `P_n^{(a,b)}` by (5.22)). -/
 theorem padicValRat_jacobiDiscriminant_of_galois_prime {a b m δ : ℕ}
     (hm : 2 * (a + b) + 10 ≤ m) {p : ℕ} (hp : p.Prime)
     (hp1 : 3 * (2 * m + δ) < 4 * p) (hp2 : 8 * p ≤ 7 * (2 * m + δ)) :
@@ -444,7 +444,7 @@ theorem padicValRat_jacobiDiscriminant_of_galois_prime {a b m δ : ℕ}
   have : Fact p.Prime := ⟨hp⟩
   exact padicValRat_jacobiDiscriminant (by omega) (by omega) (by omega) (by omega)
 
-/-! ### Proposition 5.17 -/
+/-! ### Proposition 5.14 -/
 
 namespace UnequalParameters
 
@@ -516,7 +516,7 @@ theorem sum_sub_sum_le (g : ℕ → ℝ) {A B : ℕ} (hBA : B ≤ A) {W : ℤ} (
     exact Real.log_le_log (by exact_mod_cast hprod) (by exact_mod_cast hle)
   linarith
 
-/-- **The prime in the proof of Proposition 5.17.** Conditional on [Dusart10, Theorem 5.2]
+/-- **The prime in the proof of Proposition 5.14.** Conditional on [Dusart10, Theorem 5.2]
 (`hDusart`): if `n ≥ 5 000 000`, `W ≠ 0` and `log |W| < n/10`, some prime `p` with
 `3n/4 < p ≤ 7n/8` does not divide `W`. -/
 theorem exists_prime_not_dvd_of_log_lt (hDusart : DusartThetaBound) {n : ℕ}
@@ -552,7 +552,7 @@ theorem exists_prime_not_dvd_of_log_lt (hDusart : DusartThetaBound) {n : ℕ}
 end UnequalParameters
 
 open UnequalParameters in
-/-- **Proposition 5.17**. Let `a > b ≥ 0`, `s = a + b`, `n = 2m + δ`
+/-- **Proposition 5.14**. Let `a > b ≥ 0`, `s = a + b`, `n = 2m + δ`
 with `δ ∈ {0,1}` and `m ≥ 2s + 10`, and suppose `P_n^{(a,b)}` is irreducible over `ℚ`. If
 `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and `log |𝒲_δ(m)| < n/10`, then `Gal(P_n^{(a,b)}/ℚ) = S_n`.
 
@@ -560,7 +560,7 @@ The source assumes the hypotheses of Theorem 3.1; this form uses only their
 consequence, irreducibility (`hirr`), together with `m ≥ 2s + 10` (see
 `galoisGroupIsSymmetric_jacobiP_explicit_of_criterion` for the hypotheses of Theorem 3.1
 themselves). Conditional on [Jones, Theorem 1.1] (`hJordan`),
-[Milne, ANT v3.08, Proposition 3.53] (`hEis`), the Jacobi discriminant formula (5.31)
+[Milne, ANT v3.08, Proposition 3.53] (`hEis`), the Jacobi discriminant formula (5.22)
 (`hdisc`) and [Dusart10, Theorem 5.2] (`hDusart`). -/
 theorem galoisGroupIsSymmetric_jacobiP_explicit (hJordan : JordanPrimeCycleTheorem)
     (hEis : EisensteinPrimeTotallyRamified)
@@ -576,7 +576,7 @@ theorem galoisGroupIsSymmetric_jacobiP_explicit (hJordan : JordanPrimeCycleTheor
   exact galoisGroupIsSymmetric_jacobiP_of_prime hJordan hEis hdisc hab hδ hm hirr hp hp1 hp2 hpW
 
 open UnequalParameters Real Finset in
-/-- **Proposition 5.17**, with the hypotheses of Theorem 3.1
+/-- **Proposition 5.14**, with the hypotheses of Theorem 3.1
 (Theorem 3.1, `irreducible_jacobiP_of_criterion`): let `a > b ≥ 0`, `s = a + b`,
 `n = 2m + δ`, `δ ∈ {0,1}`, `m ≥ 2s + 10`, `A_δ(m) ≠ 0` and the inequality (3.5). If
 `n ≥ 5 000 000`, `𝒲_δ(m) ≠ 0` and `log |𝒲_δ(m)| < n/10`, then `Gal(P_n^{(a,b)}/ℚ) = S_n`.

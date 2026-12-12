@@ -18,7 +18,7 @@ is discharged by `zarhinHypotheses_kanekoZagierJacobi'` in `IrreducibilityAndGal
 * Kaneko–Zagier family `f = P_d^{(λ/3, μ/2)}`, `d ≥ 9` (from Theorem 1.1; Proposition B.2 enters
   as the hypothesis `KanekoZagierFiniteRange`, exactly as in `mahlburgOno_of_finiteRange`);
 * `f = P_d^{(a,b)}` for unequal `a, b` and `d ≥ max {9, N(a,b)}` (Theorem 1.3);
-* `f = Q_{m,r,δ}` for fixed `r` and large `m` (Corollary 1.7).
+* `f = Q_{m,r,δ}` for fixed `r` and large `m` (Corollary 1.6).
 -/
 
 public section
@@ -77,7 +77,7 @@ theorem exists_zarhinHypotheses_jacobiP (hH : HansonLcmBound)
     (by rw [natDegree_jacobiP_nat]; exact le_trans (le_max_left _ _) hd) hgal
 
 /-- **Derivative families.** For fixed `r` there is `N` such that `Q_{m,r,δ}` satisfies the
-hypotheses of Corollary 6.6 for every `m ≥ max {9, N}` and `δ ∈ {0, 1}` (from Corollary 1.7 with
+hypotheses of Corollary 6.6 for every `m ≥ max {9, N}` and `δ ∈ {0, 1}` (from Corollary 1.6 with
 `E = ℚ`). -/
 theorem exists_zarhinHypotheses_reducedGegenbauerSquare (hQ : GegenbauerQuadraticTransformation)
     (hH : HansonLcmBound) (hZ : JacobiSimpleRealZeros)
@@ -96,7 +96,7 @@ theorem exists_zarhinHypotheses_reducedGegenbauerSquare (hQ : GegenbauerQuadrati
 
 open FixedRationalParameters Filter in
 /-- **The dominant-factor application**, §6.5. For all sufficiently
-large `n`, every dominant factor in Theorem 1.6 satisfies Corollary 6.6 with
+large `n`, every dominant factor in Theorem D.1 satisfies Corollary 6.6 with
 its degree `h.natDegree` (which may be less than the Jacobi degree `n`). -/
 theorem exists_zarhinHypotheses_dominant_jacobiP (hBMOR : BMORPrimeCountingBound)
     (h619 : BMORLargeModulusPrimeCounting) (hBT : BrunTitchmarshInequality)

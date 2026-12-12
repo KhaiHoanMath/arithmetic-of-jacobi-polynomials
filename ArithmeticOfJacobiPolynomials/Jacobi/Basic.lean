@@ -54,7 +54,7 @@ theorem gegenbauerC_eq (ν : ℚ) (n : ℕ) : gegenbauerC ν n =
         ((k.factorial : ℚ) * ((n - 2 * k).factorial : ℚ)) * 2 ^ (n - 2 * k)) * X ^ (n - 2 * k) :=
   (rfl)
 
-/-- The reduced Gegenbauer polynomial `F_{m,r,δ} = C_{2m+δ}^{r+1/2} / x^δ` of (1.4); in the
+/-- The reduced Gegenbauer polynomial `F_{m,r,δ} = C_{2m+δ}^{r+1/2} / x^δ` of (1.3); in the
 manuscript `δ ∈ {0,1}`, and division by `x` is exact for odd degree. -/
 noncomputable def reducedGegenbauer (m r δ : ℕ) : ℚ[X] :=
   gegenbauerC ((r : ℚ) + 1 / 2) (2 * m + δ) /ₘ X ^ δ

@@ -6,17 +6,17 @@ public import ArithmeticOfJacobiPolynomials.Jacobi.QuadraticTransformation
 public import ArithmeticOfJacobiPolynomials.Jacobi.SymmetricIrreducibility
 
 /-!
-# Corollary 1.7: Galois groups of the reduced Gegenbauer polynomials (Section 5.6)
+# Corollary 1.6: Galois groups of the reduced Gegenbauer polynomials (Section 5.6)
 
 Fix `r ≥ 0` and a number field `E`. For all large `m` and both `δ ∈ {0,1}`, `F_{m,r,δ}` and
 `Q_{m,r,δ}` (with `F_{m,r,δ}(x) = Q_{m,r,δ}(x²)`) are irreducible over `E` with groups `W_m` and
 `S_m`, and their splitting fields are linearly disjoint from `E`
 (`fixedDerivativesGaloisStatement`).
 
-Following the manuscript: by the bridge (5.33) (`reducedGegenbauer_eq_jacobiP_comp`),
+Following the manuscript: by the bridge (5.24) (`reducedGegenbauer_eq_jacobiP_comp`),
 `F_{m,r,δ} = s · J(1 - 2x²)` and `Q_{m,r,δ} = s · J(1 - 2T)` with `J = P_m^{(δ-1/2, r)}`, whose
 parameters satisfy the denominator condition with `D = 2` (`denomCond_gegenbauer`). Theorem 1.4
-makes `F_{m,r,δ}` irreducible, so `J` equals its dominant factor up to a scalar; Theorem 1.6 with
+makes `F_{m,r,δ}` irreducible, so `J` equals its dominant factor up to a scalar; Theorem D.1 with
 `c = -2`, the inertia cycles of Proposition 5.2 and the fixed-field step
 (`FixedFieldDisjointness.exists_bound_fixedField`) give the rest (`derivativeGalois_core`).
 -/
@@ -81,7 +81,7 @@ theorem galoisGroupIsWreath_C_mul_comp {h H : ℚ[X]} (hirr : Irreducible h)
 
 /-! ### The parameters `(δ - 1/2, r)` -/
 
-/-- The parameters `α = δ - 1/2`, `β = r` satisfy the denominator condition of Theorem 1.6, with
+/-- The parameters `α = δ - 1/2`, `β = r` satisfy the denominator condition of Theorem D.1, with
 `D = 2`. -/
 theorem denomCond_gegenbauer (r δ : ℕ) : DenomCond ((δ : ℚ) - 1 / 2) r := by
   have hodd : ∀ k : ℕ, Nat.Coprime (2 * (k : ℤ) - 1).natAbs (2 : ℤ).natAbs := by
@@ -116,7 +116,7 @@ theorem natDegree_quad : (1 + C (-2 : ℚ) * polyX ^ 2).natDegree = 2 := by
   compute_degree!
 
 open Classical in
-/-- **Corollary 1.7, core.** Let `(α, β)` satisfy the denominator condition and fix a number
+/-- **Corollary 1.6, core.** Let `(α, β)` satisfy the denominator condition and fix a number
 field `E`. For all large `m`, whenever `F = s · P_m^{(α,β)}(1 - 2X²)` is irreducible over `ℚ`
 (`s ≠ 0`) and `Q = s · P_m^{(α,β)}(1 - 2T)`, the polynomials `F` and `Q` are irreducible over
 `E` with groups `W_m` and `S_m`, and their splitting fields are linearly disjoint from `E`.
@@ -274,15 +274,15 @@ theorem derivativeGalois_core (hBMOR : BMORPrimeCountingBound)
 end FixedRationalParameters
 
 open FixedRationalParameters in
-/-- **Corollary 1.7**. Fix `r ≥ 0` and a number field `E`. For all
+/-- **Corollary 1.6**. Fix `r ≥ 0` and a number field `E`. For all
 large `m` and both `δ ∈ {0,1}`, `F_{m,r,δ}` and `Q_{m,r,δ}` are irreducible over `E` with
 `Gal(F_{m,r,δ}/E) = W_m` and `Gal(Q_{m,r,δ}/E) = S_m`, and their splitting fields over `ℚ` are
 linearly disjoint from `E`.
 
-Conditional on [DLMF, 18.7.15–18.7.16] (`hQ`, through the bridge (5.33)), [Hanson, Theorem 1],
+Conditional on [DLMF, 18.7.15–18.7.16] (`hQ`, through the bridge (5.24)), [Hanson, Theorem 1],
 [DLMF, §18.2(vi)] (`hH`, `hZ`, through Theorem 1.4),
 [BMOR, Corollary 1.7], [BMOR, Proposition 6.19], Brun–Titchmarsh [MV, Theorem 2] and
-[Jones, Corollary 1.3] (`hBMOR`, `h619`, `hBT`, `hJones`, through Theorem 1.6). -/
+[Jones, Corollary 1.3] (`hBMOR`, `h619`, `hBT`, `hJones`, through Theorem D.1). -/
 theorem fixedDerivativesGaloisStatement (hQ : GegenbauerQuadraticTransformation)
     (hH : HansonLcmBound) (hZ : JacobiSimpleRealZeros)
     (hBMOR : BMORPrimeCountingBound) (h619 : BMORLargeModulusPrimeCounting)

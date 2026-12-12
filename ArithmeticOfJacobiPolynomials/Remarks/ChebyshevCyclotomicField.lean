@@ -7,7 +7,7 @@ public import Mathlib.NumberTheory.Cyclotomic.Basic
 /-!
 # The Chebyshev specialization over Mathlib's `CyclotomicField`
 
-The unconditional form of the abelian-Galois-group assertion of the remark after Theorem 1.6,
+The unconditional form of the abelian-Galois-group assertion of the Chebyshev discussion in §1.2,
 obtained by instantiating `jacobiP_neg_half_neg_half_gal_mul_comm_of_isCyclotomicExtension` at
 Mathlib's `CyclotomicField (4n) ℚ`:
 
@@ -21,7 +21,7 @@ namespace ArithmeticOfJacobiPolynomials
 
 open Polynomial
 
-/-- **Remark after Theorem 1.6.** For `n ≥ 1`, the Galois group of `P_n^{(-1/2,-1/2)}` over `ℚ`
+/-- **Chebyshev discussion in §1.2.** For `n ≥ 1`, the Galois group of `P_n^{(-1/2,-1/2)}` over `ℚ`
 is abelian. -/
 theorem jacobiP_neg_half_neg_half_gal_mul_comm (n : ℕ) (hn : 1 ≤ n)
     (σ τ : (jacobiP (-1 / 2) (-1 / 2) n).Gal) : σ * τ = τ * σ := by

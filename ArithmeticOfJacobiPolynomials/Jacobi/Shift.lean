@@ -6,7 +6,7 @@ public import ArithmeticOfJacobiPolynomials.Jacobi.Basic
 /-!
 # Endpoint expansions of Jacobi polynomials
 
-* the expansion at the endpoint `x = -1` (eq. (5.4) of the manuscript, [DLMF, 18.5.8]):
+* the expansion at the endpoint `x = 1` (eq. (5.1) of the manuscript, [DLMF, 18.5.8]):
   `P_n^{(α,β)}(2X+1) = ∑_{j=0}^n binom(n+α, n-j) binom(n+α+β+j, j) X^j`;
 * the reflection `P_n^{(β,α)}(-x) = (-1)^n P_n^{(α,β)}(x)`;
 * the expansion (2.1) of `y_n(t) = P_n^{(α,β)}(1-2t)`.
@@ -30,7 +30,7 @@ private lemma choose_mul_choose_aux (z : ℚ) {n j k : ℕ} (hjk : j ≤ k) (hkn
   rw [e1, e2] at h
   rw [mul_comm, h]
 
-/-- The endpoint expansion (5.4) of the manuscript. -/
+/-- The endpoint expansion (5.1) of the manuscript. -/
 theorem jacobiP_comp_two_mul_X_add_one (α β : ℚ) (n : ℕ) :
     (jacobiP α β n).comp (2 * X + 1) = ∑ j ∈ range (n + 1),
       C (Ring.choose ((n : ℚ) + α) (n - j) * Ring.choose ((n : ℚ) + α + β + j) j) * X ^ j := by

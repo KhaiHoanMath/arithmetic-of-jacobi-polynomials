@@ -9,7 +9,7 @@ public import ArithmeticOfJacobiPolynomials.Padic.SourceHensel
 public import Mathlib
 
 /-!
-# The wild `p`-cycle from an Eisenstein factor (proof of Lemma 5.16)
+# The wild `p`-cycle from an Eisenstein factor (proof of Lemma 5.13)
 
 The manuscript's argument: the reduction of `F` is `x^p Ḡ` with `Ḡ(0) ≠ 0`; Hensel's lemma gives a
 factor `A` of `F` over `ℤ_p` of degree `p` with reduction `x^p`; it is Eisenstein, so a root `α` of
@@ -88,7 +88,7 @@ theorem natDegree_dvd_ramificationIdx_of_eisenstein_root (hE : EisensteinPrimeTo
   exact dvd_mul_right _ _
 
 open Classical in
-/-- **The wild `p`-cycle, local form** (proof of Lemma 5.16). Let `g ∈ ℤ_[p][X]` be
+/-- **The wild `p`-cycle, local form** (proof of Lemma 5.13). Let `g ∈ ℤ_[p][X]` be
 monic of degree `< 2p` with `p ∣ g_i` for `i < p`, `p² ∤ g_0` and `g_p` a unit. For every prime `P`
 of the integers of the splitting field `K` of `g` over `ℚ_[p]` lying over `p`, some element of the
 inertia group `I_P ≤ Gal(K/ℚ_[p])` acts on the roots of `g` as a single `p`-cycle. The proof is the
@@ -167,7 +167,7 @@ theorem isUnit_intCast_of_not_dvd {n : ℤ} (h : ¬ (p : ℤ) ∣ n) : IsUnit (n
 
 open Classical in
 omit [Fact p.Prime] in
-/-- **The wild cycle, inertia form** (proof of Lemma 5.16). Let `f = c F` with `F ∈ ℤ[X]` of degree
+/-- **The wild cycle, inertia form** (proof of Lemma 5.13). Let `f = c F` with `F ∈ ℤ[X]` of degree
 `< 2p`, `p ∤ lc F`, `p ∣ [x^i] F` for `i < p`, `p² ∤ F(0)` and `p ∤ [x^p] F`. For every prime `P` of
 `𝓞 K`, `K` the splitting field of `f`, lying over `p`, some element of the inertia group
 `I_P ≤ Gal(K/ℚ)` acts on the roots of `f` as a single `p`-cycle.
@@ -365,7 +365,7 @@ theorem exists_isCycle_galPerm_mem_inertia_of_wild_source (hE : EisensteinPrimeT
 
 open Classical in
 omit [Fact p.Prime] in
-/-- **The wild cycle** (proof of Lemma 5.16), global form without membership: under the hypotheses
+/-- **The wild cycle** (proof of Lemma 5.13), global form without membership: under the hypotheses
 of `exists_isCycle_galPerm_mem_inertia_of_wild_source`, `Gal(f/ℚ)` contains an element acting on
 the roots of `f` as a single `p`-cycle (it lies in the inertia group of every prime above `p`
 up to conjugacy; here a prime is chosen). -/
